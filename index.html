@@ -175,6 +175,7 @@ const D=[
 ["keybindings-help","s","Changes keyboard shortcuts.",["A keyboard shortcut clashes with another program.", "You want your own key for something you do often."]],
 ["plugin-authoring","s","Makes mods to Claude's own interface: themes, panels, commands.",["You want a new theme, side panel, status line or command in Claude Code.", "You want Claude to react a certain way every time it uses a tool."]],
 ["session-start-hook","s","Adds a startup script to a repo for cloud sessions.",["Your project needs packages installed before tests work in a cloud session.", "You want everyone using the repository to get the same setup."]],
+["claude-mem","s","Takes notes while Claude Code works, so your next session remembers what you did.",["You start a new session and have to explain your project all over again.", "Claude repeats a mistake you already fixed together.", "You want to look up a past decision or fix in your project.", "It starts helping from your second session in a project.", "It keeps your notes on your computer unless you turn on Cloud Sync, a paid extra.", "It leaves out anything you wrap in &lt;private&gt; tags in your messages."],"Shares usage data by default. To stop that, run <code>npx claude-mem telemetry disable</code>"],
 ["import-memory","s","Brings in memories exported from another AI assistant.",["You used another AI assistant and don't want to explain yourself again.", "You have an exported memory file to bring over."]],
 ["chrome-browser","s","Works in your own Chrome with your sign-ins.",["The task is on a site where you're already signed in.", "You want Claude to fill in forms or collect information from several tabs."],"Needs the Claude in Chrome extension"],
 ["built-in-browser","s","Uses the browser pane in the Claude desktop app.",["You want Claude to browse without touching your own Chrome.", "You're building a website and want to see it beside the chat."],"Needs the desktop app"],
@@ -298,6 +299,7 @@ const T={
 "keybindings-help": "Change keyboard shortcuts",
 "plugin-authoring": "Change how Claude looks or behaves",
 "session-start-hook": "Run setup when a session starts",
+"claude-mem": "Help Claude remember past sessions",
 "import-memory": "Bring memories from another AI",
 "chrome-browser": "Let Claude use your Chrome",
 "built-in-browser": "Let Claude use its own browser",
@@ -398,6 +400,7 @@ docs:()=>[...help("16923645-get-started-with-claude-docs","Claude Docs"),only("B
 "artifact-emulator":()=>[...help("17153992-what-are-artifacts-and-how-do-i-use-them","artifacts"),only("Built into Claude. After it makes something visual, say you want it checked.")],
 "google-workspace":()=>[...help("10166901-use-google-workspace-connectors","Google connectors"),only('Add the <a href="https://claude.com/marketplace/plugins/google-drive">Google Drive connector</a> and sign in. Then share a link to your file.')],
 morning:()=>[...help("12512180-use-skills-in-claude","skills"),only(`Built into Claude. Type ${c("/morning")} in a chat.`)],
+"claude-mem":()=>[gh("thedotmack/claude-mem"),0,`You need Node.js. In your terminal, run ${c("npx claude-mem install")} and choose Claude Code. Then restart Claude Code.`,`Run ${c("npx claude-mem install")} and choose Codex.`],
 "import-memory":()=>[...help("12123587-import-and-export-your-memory-from-claude","importing memory"),only("Built into Claude. Open Settings, find Memory and choose Import.")],
 "chrome-browser":()=>[...help("12012173-get-started-with-claude-in-chrome","Claude in Chrome"),only("Install the Chrome extension and sign in. It needs a paid Claude plan.")],
 "built-in-browser":()=>[...help("16607400-use-the-built-in-browser-in-claude-cowork","the built-in browser"),only("Open the Claude desktop app. There's nothing else to install.")],
@@ -413,7 +416,7 @@ loop:cc("loop","scheduled-tasks"),"update-config":cc("update-config","settings")
 "session-start-hook":()=>[...docs("hooks"),only("Available in Claude Code cloud sessions. Ask for a startup hook for your repository.")]};
 const source=n=>{const[a,b]=n.split(":");return b?P[a](b):O[n](n)};
 // Everyday ways to ask for a tool that its own description doesn't use
-const SAID={"Firecrawl:seo-audit":"check my website for broken links google ranking","design:accessibility-review":"people who cant see well poor eyesight glasses","impeccable:impeccable":"criticize my ui beautiful design feedback ugly better visuals look nicer website app modern redesign","design:design-critique":"criticize my ui ux app website landing page feedback review ugly","taste-skill:taste-skill":"criticize my ui design landing page beautiful redesign better visuals unique website looks the same as others","Firecrawl:design":"copy the style of a website","design:design-system":"buttons look the same everywhere consistent","antialgorithm:antialgorithm":"come up with better original creative ideas brainstorm is my idea any good ideas for a brand name slogan",
+const SAID={"claude-mem":"remember what we did last time yesterday previous session forgets forgetting keeps forgetting my project long term persistent memory context history pick up where i left off","Firecrawl:seo-audit":"check my website for broken links google ranking","design:accessibility-review":"people who cant see well poor eyesight glasses","impeccable:impeccable":"criticize my ui beautiful design feedback ugly better visuals look nicer website app modern redesign","design:design-critique":"criticize my ui ux app website landing page feedback review ugly","taste-skill:taste-skill":"criticize my ui design landing page beautiful redesign better visuals unique website looks the same as others","Firecrawl:design":"copy the style of a website","design:design-system":"buttons look the same everywhere consistent","antialgorithm:antialgorithm":"come up with better original creative ideas brainstorm is my idea any good ideas for a brand name slogan",
 "Figma:figma-design-to-code":"turn figma design into working website code","Figma:figma-use-motion":"make my logo move animate","taste-skill:taste-copywriting":"proofread my article write better text for my homepage website","Higgsfield MCP":"cinematic make a picture image photo of video from words generate music song","remotion:remotion-best-practices":"make a video with code",
 "ponytail:ponytail-review":"criticize my code slow app","ponytail:ponytail-audit":"criticize my code slow app","frontend-design:frontend-design":"beautiful ui interface","unslop:unslop":"proofread my article blog post","HyperFrames by HeyGen":"cinematic video effects","code-review":"criticize check my code for mistakes bugs","graphify:graphify":"explain how this project code works","Graphify":"explain how this project code works","simplify":"code too long complicated messy","deep-research":"research a topic in depth market","design:user-research":"interview my users questions to ask customers","design:research-synthesis":"how people feel about my product feedback reviews survey answers",
 "Firecrawl:find-leads":"find new clients customers prospects","Firecrawl:enrich-lead":"who works at company job title","Firecrawl:prices-and-plans":"competitors charge","grill-me:grill-me":"criticize my business idea is my idea any good question my plan","Gmail":"answer my emails write a reply send email","Slack":"send a message to my team chat","morning":"summary of my day calendar",
@@ -486,7 +489,8 @@ chart graph number data plot
 idea brainstorm name concept
 idea plan doubt unsure decide
 news headline article
-remember memory assistant chatgpt
+remember memory forget forgot forgetting recall
+assistant chatgpt memory
 understand explain learn work
 logo brand color font
 code program software app

@@ -162,6 +162,7 @@ return {
 "keybindings-help": `<div class="keys"><kbd>Ctrl</kbd> + <kbd>S</kbd><em>→</em><b>Your own action</b></div>`,
 "plugin-authoring": win("Claude Code", `<div class="editor"><div style="width:62%"><p>You: fix the header</p><p>Claude: Done.</p></div><div style="width:38%;background:#1f5f5b;color:#fff"><b>My panel</b><p>Tests: 14 ✓</p><p>Branch: main</p></div></div>`, "dark"),
 "session-start-hook": term("Session started", "$ npm install", "+ Packages ready", "$ npm test", "+ 14 tests passed"),
+"claude-mem": pair("Monday", text("You fix the login bug together. claude-mem takes notes."), "Tuesday", `<div class="chat"><p>Where were we?</p><p>Login is fixed. Next is the signup page.</p></div>`),
 "import-memory": pair("Other assistant", text("Vegetarian. Writes in British English. Runs a florist."), "Claude", text("<b>✓ Vegetarian<br>✓ British English<br>✓ Runs a florist</b>")),
 "chrome-browser": win("Your Chrome · signed in", `<p>Expense form</p><span class="field">Train ticket</span><span class="field">24.50</span><p class="note">Claude is filling this in</p>`),
 "built-in-browser": win("Claude desktop app", `<div class="editor"><div style="width:42%"><p>You: make the title bigger</p><p>Claude: Done.</p></div>${nice("Studio Marlow", "Book")}</div>`),
