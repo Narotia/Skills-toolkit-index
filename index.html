@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skills toolkit index</title>
+<meta name="claude:search" content="A guide to Claude skills and connectors, sorted by what you want to get done. Each tool has a picture or short video example, when to use it, a link to its source, and setup steps for Claude and Codex. Open one category at a time, follow a tool list for a project, or describe what you want in a sentence to get the best matches first. Warm apricot page with cream cards. Also: tool catalog, skills cheat sheet, connector list.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#fbd3a0;--card:#fffaf2;--ink:#2c1809;--dim:#6b4a30;--line:#e6c49b;--red:#a5360f}
+*{box-sizing:border-box;min-width:0}
+body{color-scheme:light;margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+header,main{max-width:1080px;margin:auto;padding:32px max(16px,3vw) 0}main{padding-bottom:56px}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;margin:0 0 10px}h2{font-size:clamp(26px,4vw,34px);line-height:1.12;margin:0 0 8px;outline:0}h3{font-size:21px;margin:32px 0 12px}h4{font-size:19px;line-height:1.25;margin:0 0 6px}
+p{margin:0;max-width:68ch}a{color:inherit}
+input{font:inherit;width:100%;min-height:52px;margin-top:20px;padding:10px 16px;border:2px solid var(--ink);border-radius:10px;background:var(--card);color:var(--ink)}
+input::placeholder{color:var(--dim);opacity:1}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:14px}
+.grid>*{background:var(--card);border-radius:12px;padding:18px}
+a.card{text-decoration:none;display:flex;flex-direction:column}a.card:hover h4{color:var(--red);text-decoration:underline}a.card>span{margin-top:auto;padding-top:12px;color:var(--red);font-weight:600;font-size:15px}
+article p+p{margin-top:8px}article{display:flex;flex-direction:column}.name{font-size:15px;color:var(--dim)}.name b{color:var(--ink);overflow-wrap:anywhere}h5{font-size:16px;margin:14px 0 4px}ul{margin:0;padding-left:20px}li{margin-bottom:5px}li::marker{color:var(--red)}
+.get{margin-top:auto;padding-top:12px}.get>a{display:block;border-top:1px solid var(--line);padding:12px 0 6px;color:var(--red);font-weight:600}summary{cursor:pointer;padding:9px 0;font-weight:600}details p{font-size:15px}code{font-size:14px;background:#f6e3c8;padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}
+.warn{color:var(--red);font-weight:600;font-size:15px}
+.ex{margin:12px 0 2px;height:196px;overflow:hidden;border-radius:9px;background:#f0d3a6;padding:10px;font-size:13px;line-height:1.35;color:#2c1809}.ex>*{height:100%;width:100%}.ex p{margin:0 0 4px}.ex>svg,.ex>img,.ex>video,.ex>.shader,.ex .studio img{display:block;border-radius:6px;object-fit:cover}.ex small{font-size:12px}.ex{position:relative}.ex>video{object-fit:contain}.ex>img{object-position:top}.ex>button{position:absolute;right:14px;top:14px;height:auto;width:auto;min-height:36px;padding:4px 12px;border:0;border-radius:18px;background:#2c1809d9;color:#fff;font:600 13px inherit;font-family:inherit;cursor:pointer}figcaption{font-size:13px;color:var(--dim)}figure{margin:0}
+.win{display:flex;flex-direction:column;background:#fffaf2;border-radius:7px;overflow:hidden}.bar{display:flex;align-items:center;gap:4px;background:#dcb984;padding:4px 8px;font-size:12px}.bar u{width:8px;height:8px;border-radius:50%;background:#a5360f}.bar u+u{background:#e2a21c}.bar u+u+u{background:#1f5f5b;margin-right:6px}.in{flex:1;min-height:0;padding:9px 11px}.in>*{max-height:100%}.dark,.dark .in{background:#2c1809;color:#fbe9c8}.dark .bar{color:#2c1809}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px}.pair>div{display:flex;flex-direction:column}.pair i{font-style:normal;font-weight:700;margin-bottom:5px}.pair i+*{flex:1;min-height:0;width:100%}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid #ecd9bd}.pair .row{padding:3px 0}.row b{white-space:nowrap}.tag{padding:1px 8px;border-radius:10px;font-weight:700}.r{background:#f7c9b8;color:#7c2307}.y{background:#ffe28a;color:#5a3d00}.g{background:#c5e6d8;color:#0f4a43}
+.ex pre{margin:0;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow:hidden}.ex pre span{display:block;white-space:pre}.ex .code{font-size:11.5px}.code{background:#2c1809;color:#fbe9c8;border-radius:6px;padding:8px}.add{color:#0f6b4f;background:#d8f0e2}.del{color:#8c2407;background:#fbd9cc}.dark .add{background:none;color:#9be3bd}
+.chat{display:flex;flex-direction:column;gap:7px;justify-content:center}.chat p{background:#fffaf2;border-radius:12px;padding:7px 11px;align-self:flex-start;max-width:92%;margin:0}.chat p:first-child{background:#a5360f;color:#fff;align-self:flex-end}
+.paper{background:#fffaf2;border-radius:6px;padding:10px;margin:0!important}.doc{max-width:290px;margin:auto!important;box-shadow:0 2px 8px #0002}.doc>b{display:block;font-size:15px;margin-bottom:6px}.ex s{display:block;height:7px;border-radius:4px;background:#e0d2bd;margin:7px 0}.ex ins{color:#0f6b4f;font-weight:700}.ex del{color:#a5360f}.ex mark{background:#ffe28a}.note{background:#ffe9b8;border-radius:6px;padding:4px 8px}
+.sheet{border-collapse:collapse;background:#fffaf2;border-radius:6px;overflow:hidden}.sheet th{background:#1f5f5b;color:#fff;text-align:left}.sheet td,.sheet th{border:1px solid #e3d0b3;padding:4px 8px}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.board>div{background:#fbe9cd;border-radius:6px;padding:7px}.board p{background:#fff;border-radius:5px;padding:6px;margin-top:6px;box-shadow:0 1px 2px #0003}
+.flow{display:flex;align-items:center;gap:6px}.flow span{flex:1;background:#fffaf2;border-radius:8px;padding:14px 7px;text-align:center;font-weight:600}.flow em,.keys em{font-style:normal;font-size:20px;color:#a5360f}
+.page{background:#fffaf2;border-radius:6px;padding:11px;overflow:hidden}.page b{display:block;font-size:15px;line-height:1.15;margin-bottom:8px}.plain{background:#fff;font-family:Arial,sans-serif}.plain .btn{background:#777;border-radius:0}.nice{background:#ffe2b0;color:#7c2307}.nice b{font:700 20px/1.08 Georgia,serif}.ai{background:linear-gradient(135deg,#6d5df6,#b46cf0);color:#fff;text-align:center}.ai .btn{background:#fff;color:#5a47d8;border-radius:20px}
+.btn{display:inline-block;background:#a5360f;color:#fff;padding:5px 11px;border-radius:7px;font-weight:700}.stack{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;height:100%}.row3{flex-direction:row}.row3 span{background:#ffe2b0;border-radius:8px;padding:22px 10px;font-weight:700}.field{display:block;border:1px solid #b9a68d;border-radius:5px;padding:4px 8px;background:#fff;margin-bottom:5px;color:#2c1809}
+.editor{display:flex;gap:9px;height:100%}.editor>*{flex:1}.editor>div:first-child{flex:none;width:32%}.editor>div{padding:6px;border-radius:6px}.editor>.page{padding:11px}.editor img{width:55%;object-fit:cover;border-radius:6px}.notes{display:grid;grid-template-columns:2fr 3fr;gap:9px}.notes .page{background:#ffe2b0}.notes ol{margin:0;padding-left:18px}.brand{display:flex;gap:14px;align-items:center}.brand>svg{width:78px;flex:none}.sw{display:flex;gap:6px;margin-bottom:6px}.sw u{width:32px;height:26px;border-radius:5px;box-shadow:inset 0 0 0 1px #0002}.lib{display:flex;flex-wrap:wrap;gap:9px;align-items:center}.lib .field{margin:0}
+.stickies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.two{grid-template-columns:1fr 1fr;gap:5px}.stickies p{background:#ffe07a;margin:0;padding:9px;font-weight:600;box-shadow:1px 2px 3px #0002}.stickies p:nth-child(3n){background:#f7b79e}.stickies p:nth-child(3n+2){background:#bfe0d6}.two p{padding:5px;font-size:12px}
+.deck{display:grid;grid-template-columns:4fr 1fr;grid-template-rows:minmax(0,1fr) auto;gap:7px}.deck .page{display:grid;place-items:center;text-align:center}.deck .page b{font-size:25px;margin:0}.deck>div:nth-child(2){display:grid;gap:6px}.deck u{background:#fffaf2;border-radius:4px}.deck small{grid-column:1/-1}
+.gen{display:flex;flex-direction:column;gap:7px}.gen p{background:#fffaf2;border-radius:12px;padding:5px 11px;margin:0}.gen svg{flex:1;min-height:0;border-radius:6px}.studio{display:flex;flex-direction:column;height:100%}.studio img{flex:1;min-height:0;width:100%}.studio p{display:flex;gap:8px;align-items:center;margin:6px 0 0}.studio span{flex:1;height:6px;border-radius:3px;background:linear-gradient(90deg,#e2a21c 55%,#6b4a30 0)}
+.phone{width:min(100%,150px)!important;margin:auto;background:#fffaf2;border:5px solid #2c1809;border-radius:20px;padding:12px 9px}.phone>p{background:#ffe2b0;border-radius:6px;padding:4px 7px;margin-top:5px}.wid{background:#ffd84d;border-radius:12px;padding:9px;margin-bottom:8px}.wid b{font-size:22px}.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:8px}.apps u{aspect-ratio:1;border-radius:6px;background:#e3b981}
+.homes{display:grid;grid-template-columns:1fr 1fr;gap:9px}.homes>div{background:#fffaf2;border-radius:6px;overflow:hidden}.homes svg{display:block;width:100%;height:62%}.homes b,.homes p{display:block;padding:3px 8px 0}.meter{display:flex;align-items:center;gap:8px}.meter span{width:90px}.meter u{height:13px;border-radius:4px;background:#d9653b}.keys{display:flex;align-items:center;justify-content:center;gap:8px}.keys kbd{background:#fffaf2;border:1px solid #b9a68d;border-bottom-width:4px;border-radius:7px;padding:8px 11px;font:700 15px inherit}.desk{display:flex;gap:14px}.desk .paper{background:#ffe07a;width:55%}.desk svg{width:44px;height:44px}
+.shader{background:radial-gradient(circle at 25% 30%,#ffd84d,transparent 45%),radial-gradient(circle at 75% 35%,#e0523a,transparent 50%),radial-gradient(circle at 50% 90%,#1f8a80,transparent 55%),#7c2307;background-size:160% 160%;animation:drift 6s ease-in-out infinite alternate}.slide{animation:slide 1.6s ease-in-out infinite alternate}.slide2{animation:slide2 2.4s ease-in-out infinite alternate}
+@keyframes drift{to{background-position:100% 60%}}@keyframes slide{to{transform:translateX(200px)}}@keyframes slide2{from{transform:translateX(-22px)}to{transform:translateX(22px)}}@keyframes pulse{to{transform:scale(1.18)}}@media(prefers-reduced-motion:reduce){.ex *{animation:none!important}}
+.back{display:inline-block;padding:10px 0;margin-bottom:8px;font-weight:600}.start{margin-top:14px;border-top:2px solid var(--ink);padding-top:12px}
+</style></head><body>
+<header><h1><a href="#home" style="text-decoration:none">Skills toolkit index</a></h1>
+<p>Find the right Claude tool for what you want to do.</p>
+<input id="q" type="search" placeholder="Describe what you want to do" aria-label="Describe what you want to do"></header>
+<main id="m" aria-live="polite"></main>
+<script src="examples/examples.js"></script>
+<script>{
+// Tool: [full name, 's' skill | 'c' connector, what it does, [use it when], optional warning]
+// Category: [link id, name, description, where to start, tools]
+const D=[
+["websites", "Design websites and app screens", "Create a page, make it look better, or check that it's easy to use.","Start with <b>impeccable</b>. It covers building, critiquing and polishing. Use one main design skill per project, since taste-skill and frontend-design overlap with it.",[
+["impeccable:impeccable","s","Designs, critiques, audits, polishes and animates sites, dashboards and mobile screens.",["You're starting a website, dashboard or app screen and want help from layout to final polish.", "A page works but looks plain, crowded or inconsistent.", "You want a list of design problems before you launch."]],
+["taste-skill:taste-skill","s","Builds distinctive sites and dashboards with art direction made for your brief, then checks them in a browser.",["You're making a landing page, product page or portfolio that needs its own personality.", "Your current page looks like every other AI-made site.", "You want the design checked on phone and computer sizes in a browser."]],
+["frontend-design:frontend-design","s","Guidance on visual direction and typography for new or reshaped UI.",["You're building a small page or component and just want better fonts, colors and layout.", "You already have a plan and don't need a full design process."]],
+["antialgorithm:antialgorithm","s","Pushes past the safe, average idea for names, stories, styles and layouts.",["You need a name, slogan, story or visual style and the first ideas feel predictable.", "You've said \"too generic\" or \"seen it before\" about a result.", "Skip it for bug fixes, or when you've already chosen a direction."]],
+["Framer","c","Creates, edits and publishes Framer websites.",["You want a site built or edited directly in your Framer project.", "You need to update text, pages or sections on a live Framer site.", "Skip it if your site is built somewhere else."]],
+["design:design-critique","s","Structured feedback on usability, hierarchy and consistency.",["You have a mockup, screenshot or Figma link and want honest feedback.", "You're choosing between two versions of a screen.", "You want layout and usability problems found before anyone builds it."]],
+["design:accessibility-review","s","Audits a design or page against WCAG 2.1 AA.",["You want people using a keyboard or screen reader to be able to use your site.", "You're unsure whether text is readable against its background.", "A client or employer asks for WCAG 2.1 AA."]],
+["design:design-system","s","Audits, documents or extends a design system.",["Buttons, colors or names differ from screen to screen.", "You need written rules for how a component looks and behaves.", "You're adding a new component and want it to match the rest."]],
+["design:design-handoff","s","Writes developer specs: layout, tokens, states, breakpoints and animation.",["The design is approved and a developer needs exact sizes, colors and spacing.", "You want hover, error, loading and mobile states written down before building starts."]],
+["Firecrawl:design","s","Turns an existing website's look into a reusable DESIGN.md.",["You found a site you like and want yours to follow a similar visual style.", "You're rebuilding an existing site and need its colors, fonts and spacing written down.", "Skip it if you only need a logo or a few colors. Use brand-identity instead."]],
+["Firecrawl:brand-identity","s","Collects a company's logo, colors, fonts and messaging.",["You're making a pitch or proposal for a company and it should match their brand.", "You need a company's correct logo and exact color codes.", "Skip it if you want a new brand invented."]]]],
+["figma", "Work with Figma designs", "Create designs, turn them into code, add animation, or make boards and slides.","Start with the <b>Figma</b> connector and describe the result you want. Claude loads the matching skill below for you.",[
+["Figma","c","Reads designs, creates and edits files, makes diagrams, and links designs to code.",["You want Claude to read, create or edit something in your Figma account.", "You have a Figma link and want it explained, changed or built.", "You plan to use any of the Figma skills below. They all need this connection."]],
+["Figma:figma-design-to-code","s","Turns a Figma design into code.",["You have a finished Figma screen and want a working page or component.", "You want the code to reuse the components and colors already in your project."]],
+["Figma:figma-generate-design","s","Recreates an app page or layout in Figma.",["A page exists only in code and your designer needs it in Figma.", "You want to redesign a live screen without redrawing it by hand."]],
+["Figma:figma-code-workflows","s","Imports projects, HTML or GitHub repos into Figma as editable or runnable layers.",["You want a local project, HTML file or GitHub repo opened inside Figma.", "The code has changed on GitHub and the linked Figma version needs updating."]],
+["Figma:figma-generate-library","s","Builds a Figma design system from a codebase: variables, components and themes.",["Your product has code components but no matching Figma library.", "You need shared colors, text styles and light and dark themes in Figma.", "You're setting up a design system that a team will reuse."]],
+["Figma:figma-code-connect","s","Maps Figma components to their code versions.",["Your components exist in both Figma and code, and the two keep drifting apart.", "You want developers to see your real code when they open a component in Figma."]],
+["Figma:figma-swiftui","s","Translates between SwiftUI and Figma, both ways.",["You're building an iPhone or iPad app from a Figma design.", "You have SwiftUI screens and want them back in Figma to redesign."]],
+["Figma:figma-add-prototyping","s","Adds click-through flows, navigation and component states.",["You want to click through a design as if it were a real app.", "You're showing an idea to a client or testing it with users before building."]],
+["Figma:figma-use-motion","s","Adds keyframes, easing and timelines to Figma layers.",["You want something in a Figma file to move, fade or slide.", "You need to adjust the timing or feel of an animation already there."]],
+["Figma:figma-implement-motion","s","Turns Figma animations into app code.",["A designer has animated something in Figma and it now needs to work on a site or in an app.", "You want the timing in code to match the design."]],
+["Figma:figma-3d-transforms","s","Adds depth, perspective, tilt and isometric looks.",["You want a card, screen or logo tilted, rotated in space or shown in perspective.", "You're making an isometric or layered look for a hero image."]],
+["Figma:figma-shaders","s","Creates custom shader effects and fills.",["You want grain, glow, distortion or a moving pattern that normal Figma effects can't make.", "You want an effect you can adjust and use again."]],
+["Figma:figma-generate-diagram","s","Draws diagrams such as flowcharts.",["You need to explain a process, user journey or system to someone.", "You have written steps that would be clearer as a flowchart."]],
+["Figma:figma-use-figjam","s","Creates and edits FigJam boards.",["You're preparing a workshop, brainstorm or retrospective.", "You have loose notes to sort into groups on a board."]],
+["Figma:figma-use-slides","s","Builds and edits Figma Slides decks, with speaker notes.",["Your team makes its presentations in Figma Slides.", "You want existing Figma designs turned into a deck.", "You need speaker notes written or layouts fixed."]],
+["Figma:figma-spec","s","Creates, edits and reviews specs in Figma.",["You're writing a product brief, PRD or RFC next to the designs.", "You need a spec in Figma reviewed, updated or commented on."]],
+["Figma:figma-generative-plugins","s","Creates reusable generative Figma plugins.",["You keep repeating the same Figma task and want a button for it.", "You want a small tool that makes patterns or layouts from settings you control."]],
+["Figma:figma-create-new-file","s","Sets up a new Design, FigJam or Slides file.",["You need a new, empty Design, FigJam or Slides file to begin in.", "You rarely need to choose this yourself. It runs when another Figma task needs a new file."]],
+["Figma:figma-use","s","Core rules for writing to a Figma file.",["You're changing anything in a Figma file.", "You rarely need to choose this yourself. It loads before every edit to prevent common mistakes."]]]],
+["writing", "Write text and make it sound human", "Website copy, button labels, posts and emails.","Start with <b>unslop</b> as the last pass on anything people will read.",[
+["unslop:unslop","s","Removes AI-sounding patterns from English and German writing.",["You've drafted a post, email, article, bio or cover letter and it sounds robotic.", "Someone says your text \"sounds like ChatGPT\".", "You want a last check before publishing in English or German."]],
+["taste-skill:taste-copywriting","s","Writes website and interface copy in ordinary language.",["You need words for a landing page, portfolio or product page.", "Your site text is full of vague marketing phrases.", "You want menus, forms and error messages in plain language."]],
+["design:ux-copy","s","Writes and reviews small interface text.",["You can't decide what a button or link should say.", "An error message confuses people or doesn't tell them what to do next.", "You need text for an empty screen, a confirmation box or first-time setup."]],
+["caveman:caveman","s","Makes Claude reply in short, blunt, simple sentences.",["You want a quick answer without long explanations.", "A topic feels complicated and you want it in tiny words.", "Say \"stop caveman\" to go back to normal."]]]],
+["video", "Make videos, images and audio", "Generate new media, add effects to your clips, or build videos with code.","Start with <b>Higgsfield</b> to generate footage or images, <b>HyperFrames</b> to add effects to your own clip, or <b>Remotion</b> to build video with code.",[
+["Higgsfield MCP","c","Generates images, video, audio, voices, 3D and ads. Also upscales, reframes and removes backgrounds.",["You need an image, video clip, voice, sound or 3D model made from a description.", "You want product ads or social content without filming.", "You have a picture or video to upscale, resize or remove the background from.", "Generating uses Higgsfield credits."]],
+["HyperFrames by HeyGen","c","Adds ready-made motion effects to your own clip, with a share page and MP4.",["You already have a clip and want moving titles, captions or an eye-catching opening.", "You want an effect such as a title you walk in front of.", "Skip it if you need new footage. Use Higgsfield for that."]],
+["remotion:remotion-best-practices","s","Sends Claude to the right Remotion skill.",["You want to make a video with Remotion and don't know which skill to pick.", "Your video needs several things at once, such as captions, charts and music."]],
+["remotion:remotion-create","s","Creates a new Remotion video.",["You have an idea for a coded video but no project yet.", "You want the starting files set up, with a first scene to build on."]],
+["remotion:remotion-markup","s","Best practices for content, animation and effects.",["You're adding text, images or transitions to a Remotion video.", "Your animation looks stiff, or the timing feels off."]],
+["remotion:remotion-elements","s","Finds ready-made titles, backgrounds, charts and caption styles.",["You need a title, background, chart or caption style and don't want to build it yourself.", "You found an Element online and want it added to your project."]],
+["remotion:remotion-captions","s","Transcribes, displays and animates captions.",["People will watch your video with the sound off.", "You have speech to turn into timed text.", "You want words highlighted as they're spoken."]],
+["remotion:remotion-maps","s","Knowledge for animating maps.",["Your video shows a trip, delivery route or location.", "You want the camera to move across a map or a line to draw itself."]],
+["remotion:remotion-interactivity","s","Structures a video so layers and timing can be edited in Studio.",["You want to move layers or change text and timing yourself in Remotion Studio.", "A video only works by editing code, and you'd like visual controls."]],
+["remotion:remotion-studio","s","Previews a Remotion video.",["You want to watch the video and scrub through it while it's being made.", "You need to check a change before spending time on an export."]],
+["remotion:remotion-render","s","Exports a video, still image or editable timeline.",["The video is finished and you need a file to upload or send.", "You need one frame as a thumbnail.", "You want to continue in an editor that opens OpenTimelineIO files."]],
+["remotion:remotion-multimedia","s","Works with Mediabunny, a media-processing library.",["Your code needs the length of an audio file or the size of a video.", "Scenes have to match the length of your own recordings."]],
+["remotion:remotion-saas","s","Builds an app with Remotion.",["You want customers to fill in a form and get their own video.", "You're building an online video editor or a tool that makes many videos."]],
+["remotion:remotion-docs","s","Searches Remotion's documentation.",["You need to know what a Remotion feature does or which options it has.", "You're getting an error and want the official answer."]],
+["remotion:remotion-license","s","Answers licensing questions and manages licenses.",["You're using Remotion for a company and aren't sure whether you need to pay. It's free for individuals and organizations of up to 3 people.", "You need to buy a license or manage who's on it."]],
+["remotion:remotion-upgrade","s","Upgrades Remotion and related packages.",["You need a feature or fix from a newer Remotion version.", "Your Remotion packages are on different versions."]]]],
+["code", "Build, understand and check code", "Write code, learn how a project works, and catch bugs before you ship.","Start with <b>ponytail</b> while building and <b>code-review</b> before you ship.",[
+["ponytail:ponytail","s","Makes the smallest change that fully solves the task.",["You're adding a feature or fixing a bug and want as little new code as possible.", "AI keeps giving you long, complicated solutions.", "You want short explanations of what changed."]],
+["Graphify","c","Maps an indexed codebase: definitions, callers, dependencies, impact and tests.",["You've joined or inherited a project and need to know how it fits together.", "You want to see what could break before changing something.", "You need to find which tests cover a piece of code.", "Your repository has to be indexed in Graphify first."]],
+["graphify:graphify","s","Guides Claude in using the Graphify connector.",["You ask \"where is this handled?\" or \"what uses this function?\"", "You want answers from the documents or team notes you've added to Graphify.", "It needs the Graphify connector above."]],
+["code-review","s","Checks a change or pull request for bugs, and can fix them.",["You've finished a change and want mistakes caught before others see it.", "You have a pull request to check.", "You want the problems found and fixed in one go."]],
+["security-review","s","Reviews the changes on your branch for security issues.",["Your change touches logins, payments, file uploads or personal data.", "You're about to put an app online for the first time.", "It checks the changes on your branch, not the whole project."]],
+["simplify","s","Cleans up changed code and applies the fixes. Doesn't look for bugs.",["The code works but has repeated or confusing parts.", "You rushed something and want it tidied before moving on.", "Skip it if you're looking for bugs. Use code-review for that."]],
+["run","s","Launches your app to see a change working.",["You want to see the app open and the change working, not just be told it works.", "You need a screenshot of the real app."]],
+["ponytail:ponytail-review","s","Reviews a change and explains each finding in plain English.",["You want to know whether a change is correct, safe and worth keeping.", "You aren't an expert and need each problem explained simply.", "You suspect a change is more complicated than it needs to be."]],
+["ponytail:ponytail-audit","s","Ranked audit of a whole repo: bugs, security, speed and what to delete.",["You've taken over a project and don't know what state it's in.", "You want bugs, security holes and unused code ranked by importance.", "It only reports. It doesn't change anything."]],
+["ponytail:ponytail-debt","s","Lists the shortcuts left in your code.",["You've used ponytail for a while and want to see which shortcuts it left.", "You're planning a cleanup and need a list to work from."]],
+["ponytail:ponytail-gain","s","Shows ponytail's benchmark savings.",["You're deciding whether ponytail is worth using.", "The numbers come from its published benchmark, not from your own project."]],
+["ponytail:ponytail-help","s","Quick reference for ponytail levels and commands.",["You don't remember which ponytail command does what.", "You want to make it more or less strict, or turn it off."]],
+["Firecrawl:read-docs","s","Reads current official docs, release notes and API references.",["You're using a library or API and want current instructions, not old ones.", "You're upgrading and need to know what changed.", "You got an error message from a tool or package."]],
+["claude-api","s","Reference for the Claude API, SDKs and models.",["You're adding Claude to your own app or website.", "You need to compare Claude models, prices or limits.", "You're moving an app to a newer Claude model."]],
+["init","s","Creates a CLAUDE.md that explains your codebase to Claude.",["You're using Claude Code in a project for the first time.", "Claude keeps asking how to run, test or find things in your project."]]]],
+["research", "Research a topic and find facts", "Quick answers, full reports, news, studies and user feedback.","Start with <b>Firecrawl</b> for a quick lookup, or <b>deep-research</b> for a full report.",[
+["Firecrawl","c","Searches the web, reads pages, and pulls structured data.",["You need today's information, not what Claude remembers.", "You have a link and want the page read, summarized or turned into data.", "You want to use any of the Firecrawl skills on this site.", "Most lookups use Firecrawl credits."]],
+["Perplexity MCP","c","Hands a whole task to Perplexity's own agent.",["You want a second answer to compare with Claude's.", "You already use Perplexity and want to pass a longer task to it.", "You want to pick up an earlier Perplexity conversation."]],
+["deep-research","s","Researches many sources and writes a full report.",["You're making a decision and need several sources compared.", "You want a full written report on a market, topic or history.", "Skip it for a single fact. An ordinary search is quicker."]],
+["Firecrawl:firecrawl-deep-research","s","Multi-source research returned as a cited answer, report or table.",["Every claim in your answer needs a source.", "You need to find all examples of something, not just a few.", "You want the result as a table or report."]],
+["Firecrawl:firecrawl","s","General Firecrawl search and page reading.",["You have a question that needs a quick look online.", "You want a page or PDF read from its link.", "No more specific Firecrawl skill fits your task."]],
+["Firecrawl:news-coverage","s","Finds dated, cited news on a topic or company.",["You want to know what happened with a company, person or topic this week.", "You need dated headlines with links for a newsletter or briefing.", "You have an article link and want it read in full."]],
+["Firecrawl:read-literature","s","Finds and reads published research papers.",["You want to know whether research supports a claim.", "You're writing a paper and need related studies.", "You have a paper's name and want its findings explained."]],
+["Firecrawl:video-transcripts","s","Gets and summarizes video and podcast transcripts.",["You want the main points of a long video or podcast without watching it.", "You need an exact quote and when it was said.", "You're turning an interview into notes or an article."]],
+["design:user-research","s","Plans interviews, surveys and usability tests.",["You're about to interview or survey people and don't know what to ask.", "You want to watch people try your product and need a test plan.", "You're not sure which research method fits your question."]],
+["design:research-synthesis","s","Turns transcripts and survey results into themes and next steps.",["You have interview notes, survey answers or support tickets and don't know what they add up to.", "You need the main themes and what to do next."]]]],
+["business", "Find customers and grow a business", "Leads, contact details, search ranking, competitor prices and company data.","Start with <b>find-leads</b> for outreach, or <b>seo-audit</b> for a site that needs traffic.",[
+["Firecrawl:find-leads","s","Builds a ranked list of professionals by role, company, location and more.",["You know the kind of person you want to reach, such as marketing managers at small companies in Texas, but have no names.", "You're looking for experts, speakers or decision-makers.", "Skip it if you already have a list. Use enrich-lead."]],
+["Firecrawl:enrich-lead","s","Adds job title, employer, location and profile to people you already have.",["You have a list of names and need their job, company or location.", "You're preparing for a call and want background on one person.", "Your contact spreadsheet has gaps."]],
+["Firecrawl:business-contact-research","s","Finds published business emails and contact pages.",["You know which shop or company you want and need its public email, phone or contact page.", "You're contacting several local businesses about a service.", "It returns only published details, not private ones."]],
+["Firecrawl:seo-audit","s","Checks titles, headings, structured data and links for SEO issues.",["Your site isn't showing up in search and you want to know why.", "You're launching pages and want titles, descriptions and links checked.", "You want to compare your page with a competitor's for a keyword."]],
+["Firecrawl:prices-and-plans","s","Compares current product, software and API prices.",["You're choosing between apps or subscriptions and want their current prices side by side.", "You're setting your own price and want to see what others charge.", "You need to know what an API or AI tool would cost to use."]],
+["Firecrawl:markets-and-filings","s","Gets stock prices, earnings, dividends and SEC filings.",["You want a share price or how a stock has moved.", "You need earnings, dividends or details from a company's official filings.", "You're researching a public company as a client or competitor."]]]],
+["planning", "Plan projects, track tasks and handle email", "Test an idea, organize the work, and stay on top of messages.","Start with <b>grill-me</b> to test the idea, then track it in one place: Notion, Linear or Asana.",[
+["grill-me:grill-me","s","Interviews you hard about a plan until every decision is settled.",["You have an idea but haven't worked out the details.", "You're about to spend real time or money and want weak spots found first.", "You want one question after another until the plan is clear."]],
+["Notion","c","Searches and edits pages, databases, meeting notes and Notion Calendar.",["Your notes, plans or client information are in Notion.", "You want a page, table or task board created for a project.", "You need to find something you wrote down earlier."]],
+["Linear","c","Manages issues, projects, cycles and docs.",["You're building software and want bugs and features tracked.", "You want a plan turned into issues with owners and deadlines.", "You need a quick summary of where a project stands."]],
+["Asana","c","Manages tasks, projects, portfolios and status updates.",["Your tasks and deadlines are in Asana.", "You want a list of steps turned into tasks for you or a team.", "You need to see what's due or late."]],
+["Gmail","c","Searches, drafts, sends, labels and summarizes email.",["You need to find an old message or catch up on a long conversation.", "You want a reply drafted for you to check.", "Your inbox needs sorting with labels."]],
+["morning","s","Creates a morning brief, once or every weekday.",["You want your day in one page before you start work.", "You'd like it ready automatically every weekday."]],
+["Slack","c","Team messaging, included with the design plugin.",["Your team talks in Slack and you need to find a decision or catch up on a channel.", "You want an update written and posted."],"Didn't connect when this list was made"],
+["Atlassian","c","Jira and Confluence, included with the design plugin.",["Your team tracks work in Jira or keeps documents in Confluence.", "You want an issue created or updated from your notes."],"Didn't connect when this list was made"],
+["Intercom","c","Customer conversations, included with the design plugin.",["You run support in Intercom and want to know what customers keep asking about.", "You want real customer feedback to guide a design or product decision."],"Didn't connect when this list was made"]]],
+["documents", "Create documents, PDFs, slides and spreadsheets", "Make or edit files, share documents, and build charts.","Start with <b>docs</b>, unless you need a specific file type.",[
+["docs","s","Creates editable, shareable documents that export to Word or PDF.",["You need a report, proposal, resume, contract or guide.", "Other people will edit or comment on it.", "You might need it as Word or PDF later."]],
+["Claude Docs","c","Built-in service that stores and edits those documents.",["You want to keep working on a document that Claude made for you.", "You rarely need to choose this yourself. It works whenever you ask for a document."]],
+["Claude artifacts","c","Built-in service for web pages, decks, designs, sheets and whiteboards.",["You want something you can open and use, such as a calculator, dashboard, slide deck or small site.", "You want to share the result with a link.", "This page is one."]],
+["docx","s","Creates and edits Word files, including tracked changes.",["Someone specifically asked for a Word file.", "You have a Word document to edit, including its tracked changes and comments.", "You need to fill in a Word template."]],
+["pdf","s","Reads, merges, splits, fills, creates and scans PDFs.",["You need to pull text or tables out of a PDF.", "You want PDFs merged, split, rotated or filled in.", "You have a scan and want its text to be searchable."]],
+["pptx","s","Creates and edits PowerPoint files.",["You need a real PowerPoint file to send or present.", "You have a deck to update, combine or turn into notes.", "You must use a company template."]],
+["xlsx","s","Creates, cleans and edits Excel and CSV files.",["You have a messy spreadsheet or CSV that needs cleaning.", "You need formulas, totals or charts in Excel.", "You want data turned into a proper spreadsheet file."]],
+["google-workspace","s","Creates and edits Google Docs, Sheets and Slides.",["The file has to stay in Google Drive.", "You want an existing Google Doc, Sheet or Slides file changed.", "Skip it if any file type will do. Use docs instead."],"Needs a Google Drive connector, which isn't connected"],
+["dataviz","s","Guides clear, accessible charts and dashboards.",["You have numbers and don't know which kind of chart to use.", "Your chart is hard to read or its colors are confusing.", "You're building a dashboard with several charts."]],
+["artifact-emulator","s","Shows Claude a page or deck the way you'll see it.",["Claude made a page, deck or design and you want it checked for visual mistakes.", "Something looks wrong on your screen and you want Claude to see it."]]]],
+["everyday", "Shopping, travel and everyday searches", "Products, coupons, trips, homes, jobs and local places.","Describe what you need, with your place, dates or budget.",[
+["Firecrawl:shopping","s","Finds products across stores with price, rating and delivery.",["You know what you need, plus your budget or size, and want good options.", "You've picked a product and want the store with the lowest total price."]],
+["Firecrawl:coupon-codes","s","Finds promo codes with conditions and expiry.",["You're at the checkout and want a discount.", "You want to see a code's conditions and expiry date before you try it."]],
+["Firecrawl:flights-and-hotels","s","Finds fares and hotel prices for your dates.",["You have travel dates and want to compare flights or hotels.", "You only want nonstop flights or free cancellation.", "You need a rough travel budget."]],
+["Firecrawl:local-businesses","s","Finds nearby places with hours, reviews and directions.",["You're looking for a well-rated restaurant, shop or clinic nearby.", "You need one place's hours, phone number or directions."]],
+["Firecrawl:property-listings","s","Finds rentals, homes for sale and commercial space.",["You're looking for a place to rent or buy within a budget.", "You want to know what nearby homes sold for.", "You need office or warehouse space."]],
+["Firecrawl:job-postings","s","Finds current openings on career pages and job boards.",["You're looking for a job that fits your skills, pay or location.", "You want remote work.", "You want to see which companies are hiring for a role."]],
+["Firecrawl:fantasy-sports","s","Helps with lineups, waivers, trades and drafts.",["You can't decide who to start or sit this week.", "You've been offered a trade and want it checked.", "You're preparing for a draft."]],
+["Personal Finance","c","Reads the bank accounts you've linked to Claude.",["You want to know where your money went last month.", "You want to find subscriptions or unusual charges.", "You're planning a budget from your real spending."],"Not available in Claude Code sessions like this one. Open it from the Personal Finance page"]]],
+["setup", "Customize Claude and connect it to your devices", "Save your own workflows, change settings, or let Claude use your browser.","Start with <b>skill-creator</b> when you keep repeating the same instructions.",[
+["skill-creator","s","Creates, improves and tests your own skills.",["You keep giving Claude the same instructions.", "You want your own style, checklist or process saved as a skill.", "A skill you have doesn't start when it should."]],
+["loop","s","Repeats a prompt on an interval.",["You're waiting for something, such as a deploy, and want it checked regularly.", "You want the same task repeated while your session is open."]],
+["update-config","s","Changes Claude Code settings, permissions and hooks.",["You want something to happen automatically, such as formatting code after every edit.", "You want to allow or block certain commands.", "You need to set an environment variable."]],
+["fewer-permission-prompts","s","Allows common read-only actions so Claude asks less.",["Claude keeps asking you to approve the same harmless actions.", "You want only safe, read-only actions allowed."]],
+["keybindings-help","s","Changes keyboard shortcuts.",["A keyboard shortcut clashes with another program.", "You want your own key for something you do often."]],
+["plugin-authoring","s","Makes mods to Claude's own interface: themes, panels, commands.",["You want a new theme, side panel, status line or command in Claude Code.", "You want Claude to react a certain way every time it uses a tool."]],
+["session-start-hook","s","Adds a startup script to a repo for cloud sessions.",["Your project needs packages installed before tests work in a cloud session.", "You want everyone using the repository to get the same setup."]],
+["import-memory","s","Brings in memories exported from another AI assistant.",["You used another AI assistant and don't want to explain yourself again.", "You have an exported memory file to bring over."]],
+["chrome-browser","s","Works in your own Chrome with your sign-ins.",["The task is on a site where you're already signed in.", "You want Claude to fill in forms or collect information from several tabs."],"Needs the Claude in Chrome extension"],
+["built-in-browser","s","Uses the browser pane in the Claude desktop app.",["You want Claude to browse without touching your own Chrome.", "You're building a website and want to see it beside the chat."],"Needs the desktop app"],
+["computer-use","s","Clicks and types in apps on your computer.",["The task is in a desktop program that has no connector.", "You want Claude to click through steps on your screen while you watch."],"Needs the desktop app"],
+["iphone-widget-builder","s","Makes a Claude widget for iPhone or iPad.",["You want a countdown, tracker or daily information on your iPhone or iPad.", "You have a Claude widget that needs changing."]],
+["android-widget-builder","s","Makes a Claude widget for Android.",["You want a countdown, tracker or daily information on your Android phone.", "You have a Claude widget that needs changing."]]]]];
+// Plain-English title for each tool
+const T={
+"impeccable:impeccable": "Design, improve or polish any screen",
+"taste-skill:taste-skill": "Build a site that doesn't look AI-made",
+"frontend-design:frontend-design": "Get lighter design guidance",
+"antialgorithm:antialgorithm": "Get bolder, less predictable ideas",
+"Framer": "Build and publish a Framer site",
+"design:design-critique": "Get feedback on a design",
+"design:accessibility-review": "Check that everyone can use it",
+"design:design-system": "Tidy up a design system",
+"design:design-handoff": "Write build instructions for developers",
+"Firecrawl:design": "Copy the style of a website",
+"Firecrawl:brand-identity": "Collect a company's logo, colors and fonts",
+"Figma": "Connect Claude to your Figma files",
+"Figma:figma-design-to-code": "Turn a Figma design into code",
+"Figma:figma-generate-design": "Turn a coded page into a Figma design",
+"Figma:figma-code-workflows": "Bring a whole project into Figma",
+"Figma:figma-generate-library": "Build a component library",
+"Figma:figma-code-connect": "Link Figma components to code",
+"Figma:figma-swiftui": "Design or build iPhone and iPad screens",
+"Figma:figma-add-prototyping": "Make a clickable prototype",
+"Figma:figma-use-motion": "Animate layers in Figma",
+"Figma:figma-implement-motion": "Turn Figma animation into code",
+"Figma:figma-3d-transforms": "Give a design 3D depth",
+"Figma:figma-shaders": "Make custom visual effects",
+"Figma:figma-generate-diagram": "Draw a flowchart or diagram",
+"Figma:figma-use-figjam": "Create a brainstorming board",
+"Figma:figma-use-slides": "Make a presentation in Figma",
+"Figma:figma-spec": "Write a product spec in Figma",
+"Figma:figma-generative-plugins": "Make your own Figma plugin",
+"Figma:figma-create-new-file": "Start a new Figma file",
+"Figma:figma-use": "Edit a Figma file safely",
+"unslop:unslop": "Make writing sound human",
+"taste-skill:taste-copywriting": "Write website and product text",
+"design:ux-copy": "Write buttons, errors and short messages",
+"caveman:caveman": "Get very short, simple answers",
+"Higgsfield MCP": "Generate images, video and audio",
+"HyperFrames by HeyGen": "Add effects to your own clip",
+"remotion:remotion-best-practices": "Start here for any Remotion work",
+"remotion:remotion-create": "Start a new coded video",
+"remotion:remotion-markup": "Build and animate scenes",
+"remotion:remotion-elements": "Find ready-made titles and backgrounds",
+"remotion:remotion-captions": "Add captions",
+"remotion:remotion-maps": "Animate a map",
+"remotion:remotion-interactivity": "Make a video editable by hand",
+"remotion:remotion-studio": "Preview a video",
+"remotion:remotion-render": "Export a video",
+"remotion:remotion-multimedia": "Read and process media files in code",
+"remotion:remotion-saas": "Build an app that makes videos",
+"remotion:remotion-docs": "Look up how Remotion works",
+"remotion:remotion-license": "Sort out a Remotion license",
+"remotion:remotion-upgrade": "Update Remotion",
+"ponytail:ponytail": "Write code with the simplest solution",
+"Graphify": "Map how a codebase fits together",
+"graphify:graphify": "Ask how your code works",
+"code-review": "Find bugs before you merge",
+"security-review": "Check changes for security problems",
+"simplify": "Clean up messy code",
+"run": "Open the app and see it working",
+"ponytail:ponytail-review": "Get a code review in plain English",
+"ponytail:ponytail-audit": "Check the health of a whole project",
+"ponytail:ponytail-debt": "List shortcuts to fix later",
+"ponytail:ponytail-gain": "See what ponytail saves",
+"ponytail:ponytail-help": "See ponytail's commands",
+"Firecrawl:read-docs": "Look up a library's current docs",
+"claude-api": "Build an app that uses Claude",
+"init": "Introduce your project to Claude",
+"Firecrawl": "Search the web and read pages",
+"Perplexity MCP": "Hand a task to Perplexity",
+"deep-research": "Get a full research report",
+"Firecrawl:firecrawl-deep-research": "Get a cited answer from many sources",
+"Firecrawl:firecrawl": "Look something up online",
+"Firecrawl:news-coverage": "Catch up on the news",
+"Firecrawl:read-literature": "Find scientific studies",
+"Firecrawl:video-transcripts": "Summarize a video or podcast",
+"design:user-research": "Plan interviews and surveys",
+"design:research-synthesis": "Make sense of user feedback",
+"Firecrawl:find-leads": "Find people to sell to",
+"Firecrawl:enrich-lead": "Fill in details about a lead",
+"Firecrawl:business-contact-research": "Find a business's contact details",
+"Firecrawl:seo-audit": "Help a site rank better in search",
+"Firecrawl:prices-and-plans": "Compare prices and plans",
+"Firecrawl:markets-and-filings": "Look up stocks and company filings",
+"grill-me:grill-me": "Test your plan with tough questions",
+"Notion": "Organize notes and projects in Notion",
+"Linear": "Track software work in Linear",
+"Asana": "Track tasks in Asana",
+"Gmail": "Read, write and organize email",
+"morning": "Get a daily morning brief",
+"Slack": "Use team chat",
+"Atlassian": "Use Jira and Confluence",
+"Intercom": "Read customer conversations",
+"docs": "Write a document you can share",
+"Claude Docs": "Store and edit your documents",
+"Claude artifacts": "Make a page, deck, sheet or whiteboard",
+"docx": "Work with Word files",
+"pdf": "Work with PDFs",
+"pptx": "Work with PowerPoint files",
+"xlsx": "Work with Excel and CSV files",
+"google-workspace": "Work with Google Docs, Sheets and Slides",
+"dataviz": "Turn numbers into charts",
+"artifact-emulator": "Have Claude check how a page looks",
+"Firecrawl:shopping": "Find and compare products",
+"Firecrawl:coupon-codes": "Find promo codes",
+"Firecrawl:flights-and-hotels": "Find flights and hotels",
+"Firecrawl:local-businesses": "Find places near you",
+"Firecrawl:property-listings": "Find a home or office",
+"Firecrawl:job-postings": "Find job openings",
+"Firecrawl:fantasy-sports": "Get fantasy team advice",
+"Personal Finance": "Ask about your spending",
+"skill-creator": "Make your own skill",
+"loop": "Repeat a task automatically",
+"update-config": "Change Claude Code settings",
+"fewer-permission-prompts": "Get fewer approval pop-ups",
+"keybindings-help": "Change keyboard shortcuts",
+"plugin-authoring": "Change how Claude looks or behaves",
+"session-start-hook": "Run setup when a session starts",
+"import-memory": "Bring memories from another AI",
+"chrome-browser": "Let Claude use your Chrome",
+"built-in-browser": "Let Claude use its own browser",
+"computer-use": "Let Claude use apps on your computer",
+"iphone-widget-builder": "Make an iPhone or iPad widget",
+"android-widget-builder": "Make an Android widget"
+};
+// Subheading that begins at this tool
+const G={
+"impeccable:impeccable": "Create or redesign",
+"design:design-critique": "Check a design",
+"design:design-system": "Organize a design for a team",
+"Firecrawl:design": "Borrow an existing look",
+"Figma": "Start here",
+"Figma:figma-design-to-code": "Move between Figma and code",
+"Figma:figma-add-prototyping": "Prototypes, animation and effects",
+"Figma:figma-generate-diagram": "Diagrams, boards, slides and specs",
+"Figma:figma-generative-plugins": "Plugins and helpers",
+"Higgsfield MCP": "No coding needed",
+"remotion:remotion-best-practices": "Build a video with code, using Remotion",
+"remotion:remotion-studio": "Preview and export with Remotion",
+"remotion:remotion-saas": "Remotion apps, help and licensing",
+"ponytail:ponytail": "Write code",
+"Graphify": "Understand a project",
+"code-review": "Check and clean up code",
+"ponytail:ponytail-gain": "About ponytail",
+"Firecrawl:read-docs": "References and setup",
+"Firecrawl": "Any topic",
+"Firecrawl:news-coverage": "News, studies and videos",
+"design:user-research": "Learn from your users",
+"Firecrawl:find-leads": "Find people to contact",
+"Firecrawl:seo-audit": "Search ranking, prices and markets",
+"grill-me:grill-me": "Think it through",
+"Notion": "Keep track of the work",
+"Gmail": "Email and daily overview",
+"Slack": "Not connected right now",
+"docs": "Documents and pages to share",
+"docx": "A specific type of file",
+"dataviz": "Charts and visual checks",
+"Firecrawl:shopping": "Buying things",
+"Firecrawl:flights-and-hotels": "Trips, places and homes",
+"Firecrawl:job-postings": "Jobs, sports and money",
+"skill-creator": "Customize Claude",
+"chrome-browser": "Let Claude use your browser or computer",
+"iphone-widget-builder": "Phone widgets"
+};
+const K={
+"Website or landing page":["grill-me:grill-me","impeccable:impeccable","taste-skill:taste-copywriting","Framer","design:accessibility-review","Firecrawl:seo-audit","unslop:unslop"],
+"App or software":["grill-me:grill-me","Linear","Figma","impeccable:impeccable","ponytail:ponytail","Graphify","Firecrawl:read-docs","run","code-review","security-review"],
+"Video or social content":["antialgorithm:antialgorithm","Higgsfield MCP","HyperFrames by HeyGen","remotion:remotion-best-practices","remotion:remotion-captions","unslop:unslop"],
+"Brand or design system":["antialgorithm:antialgorithm","Figma","Figma:figma-generate-library","design:design-system","design:design-handoff","Firecrawl:brand-identity"],
+"Research report":["deep-research","Firecrawl","Firecrawl:read-literature","Firecrawl:news-coverage","dataviz","docs","unslop:unslop"],
+"Finding clients":["Firecrawl:find-leads","Firecrawl:enrich-lead","Firecrawl:business-contact-research","Gmail","Notion","unslop:unslop"],
+"Presentation or proposal":["Claude artifacts","pptx","Figma:figma-use-slides","docs","dataviz","Firecrawl:brand-identity","unslop:unslop"]};
+// Where each tool comes from: link plus short Claude and Codex setup steps
+const c=x=>`<code>${x}</code>`,gh=(repo,path)=>"https://github.com/"+repo+(path?"/tree/HEAD/"+path:"");
+const help=(id,name)=>["https://support.claude.com/en/articles/"+id,"Read the guide: "+name],docs=p=>["https://code.claude.com/docs/en/"+p,"Read the Claude Code guide"];
+const only=x=>x+" It's made for Claude, so there's no Codex version to install.",inCodex=n=>`Type ${c("$skill-installer")}, then paste the GitHub link above. Start it by typing ${c("$"+n)}.`;
+const plug=(repo,name)=>`In Claude Code, run ${c("/plugin marketplace add "+repo)}, then ${c("/plugin install "+name)}.`,codexPlug=(repo,name)=>`Run ${c("codex plugin marketplace add "+repo)}, then ${c("codex plugin add "+name)}.`;
+const app="Open the connector page above, add it to Claude, then sign in to your account.",mcp=(n,u)=>`Run ${c(`codex mcp add ${n} --url ${u}`)}, then ${c("codex mcp login "+n)}.`,dir='Look for it in the <a href="https://chatgpt.com/plugins">ChatGPT and Codex plugin directory</a>.';
+const market=(p,name)=>["https://claude.com/marketplace/plugins/"+p,`Open the ${name} connector page`];
+// By plugin (text before the colon). Each returns [link, link text, Claude steps, Codex steps]
+const P={
+impeccable:()=>[gh("pbakaus/impeccable"),0,`In your project folder, run ${c("npx impeccable install")}. Reload Claude Code and type ${c("/impeccable init")}.`,`Run ${c("npx impeccable install")} in your project folder. Reload Codex and type ${c("$impeccable init")}.`],
+"taste-skill":n=>[gh("Leonxlnx/taste-skill","skills/"+n),0,plug("Leonxlnx/taste-skill","taste-skill@taste-skill"),codexPlug("Leonxlnx/taste-skill","taste-skill@taste-skill")],
+"frontend-design":n=>[gh("anthropics/skills","skills/"+n),0,`In Claude Code, run ${c("/plugin install frontend-design@claude-plugins-official")}.`,inCodex(n)],
+antialgorithm:()=>[gh("mankidev/antialgorithm"),0,`In Claude Code, run ${c("/plugin install antialgorithm --marketplace mankidev/antialgorithm")}.`,`Run ${c("npx skills add mankidev/antialgorithm")} and choose Codex.`],
+design:n=>[gh("anthropics/knowledge-work-plugins","design/skills/"+n),0,plug("anthropics/knowledge-work-plugins","design@knowledge-work-plugins"),inCodex(n)],
+Firecrawl:n=>[gh("firecrawl/firecrawl-claude-plugin","skills/"+n),0,plug("firecrawl/firecrawl-claude-plugin","firecrawl@firecrawl")+" Sign in to Firecrawl when asked.",`Run ${c("npx skills add firecrawl/skills")} and choose Codex. Firecrawl's Codex skills cover similar jobs under slightly different names.`],
+Figma:n=>[gh("figma/mcp-server-guide","skills/"+n),0,`In Claude Code, run ${c("/plugin install figma@claude-plugins-official")}. In the Claude app, add the Figma connector.`,mcp("figma","https://mcp.figma.com/mcp")+" "+inCodex(n)],
+unslop:n=>[gh("jlwin/unslop_ai","skills/unslop"),0,plug("jlwin/unslop_ai","unslop@unslop-ai"),inCodex(n)+" The author only documents Claude, so results may vary."],
+caveman:n=>[gh("akramsystems/caveman","skills/caveman"),0,plug("akramsystems/caveman","caveman@akramsystems-plugins"),inCodex(n)],
+remotion:n=>[gh("remotion-dev/claude-code-plugin","skills/"+n),0,'Follow <a href="https://www.remotion.dev/docs/agents/claude-code-plugin">Remotion\'s Claude plugin guide</a>, then describe your video.',`Run ${c("npx skills add remotion-dev/skills")} and choose Codex.`],
+ponytail:n=>[gh("DietrichGebert/ponytail","skills/"+n),0,plug("DietrichGebert/ponytail","ponytail@ponytail"),codexPlug("DietrichGebert/ponytail","ponytail@ponytail")+` Then open ${c("/hooks")}, trust its two hooks and start a new thread.`],
+graphify:()=>[gh("Graphify-Labs/graphify-claude-plugin"),0,plug("Graphify-Labs/graphify-claude-plugin","graphify@graphify"),mcp("graphify","https://api.graphify.com/mcp")+" This adds the connector, not the skill."],
+"grill-me":()=>[gh("mattpocock/skills","skills/productivity/grill-me"),0,`In Claude Code, run ${c("/plugin install mattpocock-skills@claude-plugins-official")}. Your copy doesn't name its source. This is the closest public match, so the wording differs a little.`,codexPlug("mattpocock/skills","mattpocock-skills@mattpocock")]};
+// Tools without a plugin prefix
+const cc=(cmd,p="commands")=>()=>[...docs(p),only(`Already in Claude Code. Type ${c("/"+cmd)}.`)],file=n=>[gh("anthropics/skills","skills/"+n),0,`Built into Claude. Attach or describe the file you need. In Claude Code, run ${c("/plugin marketplace add anthropics/skills")}, then ${c("/plugin install document-skills@anthropic-agent-skills")}.`,inCodex(n)];
+const O={
+Framer:()=>[...market("framer","Framer"),app,dir],
+Figma:()=>[...market("figma-connector","Figma"),app,mcp("figma","https://mcp.figma.com/mcp")],
+"Higgsfield MCP":()=>["https://higgsfield.ai/mcp","Open Higgsfield's connector page",`On <a href="https://claude.ai/plugins">claude.ai/plugins</a>, add a custom connector with the address ${c("https://mcp.higgsfield.ai/mcp")}, then sign in to Higgsfield.`,mcp("higgsfield","https://mcp.higgsfield.ai/mcp")],
+"HyperFrames by HeyGen":()=>[...market("hyperframes-connector","HyperFrames"),app,codexPlug("heygen-com/hyperframes","hyperframes@hyperframes")],
+Graphify:()=>[...market("graphify","Graphify"),app+" Then add your repository in Graphify.",mcp("graphify","https://api.graphify.com/mcp")],
+Firecrawl:()=>[...market("firecrawl-connector","Firecrawl"),app,`Run ${c("npx skills add firecrawl/skills")} and choose Codex.`],
+"Perplexity MCP":()=>[...market("perplexity-computer","Perplexity Computer"),app+" Yours was added by hand, so its tools may differ from this listing.",'Follow <a href="https://docs.perplexity.ai/docs/getting-started/integrations/mcp-server">Perplexity\'s MCP guide</a>. It needs a paid API key.'],
+Notion:()=>[...market("notion-connector","Notion"),app,mcp("notion","https://mcp.notion.com/mcp")],
+Linear:()=>[...market("linear-connector","Linear"),app,mcp("linear","https://mcp.linear.app/mcp")],
+Asana:()=>[...market("asana-connector","Asana"),app,dir],
+Gmail:()=>[...market("gmail","Gmail"),app,dir],
+Slack:()=>[...market("slack-connector","Slack"),app,dir],
+Atlassian:()=>[...market("atlassian-connector","Atlassian"),app,mcp("atlassian","https://mcp.atlassian.com/v1/mcp")],
+Intercom:()=>[...market("intercom-connector","Intercom"),app,dir],
+"Personal Finance":()=>[...help("18185620-use-personal-finance-in-claude","Personal Finance"),only("In the Claude app, open Personal Finance and link your bank.")],
+docs:()=>[...help("16923645-get-started-with-claude-docs","Claude Docs"),only("Built into Claude. Describe the document you need in any chat.")],
+"Claude Docs":()=>[...help("16923645-get-started-with-claude-docs","Claude Docs"),only("Built into Claude. There's nothing to install.")],
+"Claude artifacts":()=>[...help("17153992-what-are-artifacts-and-how-do-i-use-them","artifacts"),only("Built into Claude. Describe the page, deck or tool you want.")],
+"artifact-emulator":()=>[...help("17153992-what-are-artifacts-and-how-do-i-use-them","artifacts"),only("Built into Claude. After it makes something visual, say you want it checked.")],
+"google-workspace":()=>[...help("10166901-use-google-workspace-connectors","Google connectors"),only('Add the <a href="https://claude.com/marketplace/plugins/google-drive">Google Drive connector</a> and sign in. Then share a link to your file.')],
+morning:()=>[...help("12512180-use-skills-in-claude","skills"),only(`Built into Claude. Type ${c("/morning")} in a chat.`)],
+"import-memory":()=>[...help("12123587-import-and-export-your-memory-from-claude","importing memory"),only("Built into Claude. Open Settings, find Memory and choose Import.")],
+"chrome-browser":()=>[...help("12012173-get-started-with-claude-in-chrome","Claude in Chrome"),only("Install the Chrome extension and sign in. It needs a paid Claude plan.")],
+"built-in-browser":()=>[...help("16607400-use-the-built-in-browser-in-claude-cowork","the built-in browser"),only("Open the Claude desktop app. There's nothing else to install.")],
+"computer-use":()=>[...help("14128542-let-claude-use-your-computer-in-cowork","computer use"),only("Open the Claude desktop app and turn on computer use in Settings.")],
+"iphone-widget-builder":()=>[...help("18999074-make-your-own-home-screen-widgets-with-claude-for-ios","iPhone and iPad widgets"),only("In the Claude app on your iPhone or iPad, describe the widget you want.")],
+"android-widget-builder":()=>[...help("18999073-make-your-own-home-screen-widgets-with-claude-for-android","Android widgets"),only("In the Claude app on Android, describe the widget you want, then tap Add to home screen.")],
+"deep-research":()=>[...help("11088861-use-research-on-claude","Research"),only(`Built into Claude. Turn on Research in a chat, or type ${c("/deep-research")} in Claude Code.`)],
+docx:file,pdf:file,pptx:file,xlsx:file,
+"skill-creator":n=>[gh("anthropics/skills","skills/"+n),0,"Built into Claude. Describe the skill you want to make.",`Codex has its own version. Type ${c("$skill-creator")}.`],
+"claude-api":n=>[gh("anthropics/skills","skills/"+n),0,`Already in Claude Code. Type ${c("/claude-api")}.`,inCodex(n)],
+"code-review":cc("code-review"),"security-review":cc("security-review"),simplify:cc("simplify"),run:cc("run","skills"),init:cc("init"),dataviz:cc("dataviz"),
+loop:cc("loop","scheduled-tasks"),"update-config":cc("update-config","settings"),"fewer-permission-prompts":cc("fewer-permission-prompts","permissions"),"keybindings-help":cc("keybindings","keybindings"),"plugin-authoring":cc("plugin-authoring","mods"),
+"session-start-hook":()=>[...docs("hooks"),only("Available in Claude Code cloud sessions. Ask for a startup hook for your repository.")]};
+const source=n=>{const[a,b]=n.split(":");return b?P[a](b):O[n](n)};
+// Everyday ways to ask for a tool that its own description doesn't use
+const SAID={"Firecrawl:seo-audit":"check my website for broken links google ranking","design:accessibility-review":"people who cant see well poor eyesight glasses","impeccable:impeccable":"criticize my ui beautiful design feedback ugly better visuals look nicer website app modern redesign","design:design-critique":"criticize my ui ux app website landing page feedback review ugly","taste-skill:taste-skill":"criticize my ui design landing page beautiful redesign better visuals unique website looks the same as others","Firecrawl:design":"copy the style of a website","design:design-system":"buttons look the same everywhere consistent","antialgorithm:antialgorithm":"come up with better original creative ideas brainstorm is my idea any good ideas for a brand name slogan",
+"Figma:figma-design-to-code":"turn figma design into working website code","Figma:figma-use-motion":"make my logo move animate","taste-skill:taste-copywriting":"proofread my article write better text for my homepage website","Higgsfield MCP":"cinematic make a picture image photo of video from words generate music song","remotion:remotion-best-practices":"make a video with code",
+"ponytail:ponytail-review":"criticize my code slow app","ponytail:ponytail-audit":"criticize my code slow app","frontend-design:frontend-design":"beautiful ui interface","unslop:unslop":"proofread my article blog post","HyperFrames by HeyGen":"cinematic video effects","code-review":"criticize check my code for mistakes bugs","graphify:graphify":"explain how this project code works","Graphify":"explain how this project code works","simplify":"code too long complicated messy","deep-research":"research a topic in depth market","design:user-research":"interview my users questions to ask customers","design:research-synthesis":"how people feel about my product feedback reviews survey answers",
+"Firecrawl:find-leads":"find new clients customers prospects","Firecrawl:enrich-lead":"who works at company job title","Firecrawl:prices-and-plans":"competitors charge","grill-me:grill-me":"criticize my business idea is my idea any good question my plan","Gmail":"answer my emails write a reply send email","Slack":"send a message to my team chat","morning":"summary of my day calendar",
+"pdf":"sign fill in a pdf form scanned document","docx":"edit word document contract","xlsx":"budget spreadsheet formulas","pptx":"presentation slides for investors","Firecrawl:shopping":"compare laptops buy cheap product gift","Firecrawl:local-businesses":"where should i eat plumber dentist near me","Firecrawl:property-listings":"apartment house to rent buy with my dog","skill-creator":"i keep repeating the same instructions teach claude","loop":"keep an eye on keep checking every few minutes","update-config":"always do this automatically settings"};
+// Picture on each category tile
+const COVER={websites:"impeccable:impeccable",figma:"Figma",writing:"unslop:unslop",video:"HyperFrames by HeyGen",code:"code-review",research:"deep-research",business:"Firecrawl:find-leads",planning:"Linear",documents:"xlsx",everyday:"Firecrawl:local-businesses",setup:"iphone-widget-builder"};
+const $=i=>document.getElementById(i),all=D.flatMap(d=>d[4]),slug=k=>"project-"+k.toLowerCase().replace(/\W+/g,"-");
+console.assert(new Set(all.map(r=>r[0])).size===all.length,"duplicate tool");
+for(const r of all){console.assert(T[r[0]],"tool has no title",r[0]);console.assert(/^https:/.test(source(r[0])[0]),"tool has no link",r[0])}
+for(const n of [...Object.values(K).flat(),...Object.keys(T),...Object.keys(G),...Object.keys(EX),...Object.keys(SAID),...Object.values(COVER)])console.assert(all.some(r=>r[0]===n),"unknown tool",n);
+const label=n=>{const[a,b]=n.split(":");return!b?a:["design","firecrawl"].includes(b)?a+" "+b:b};
+// "Use it when" lines that are really cautions or facts
+const NOTE=/^(Skip|It |Most|Generating|Say |The numbers|Your repository|You rarely|This page)/;
+const ex=(n,cap)=>EX[n]?`<figure><div class="ex"${EX[n].startsWith("<video")?"":` role="img" aria-label="Example: ${T[n]}"`}>${EX[n]}</div>${cap?`<figcaption>${cap}</figcaption>`:""}</figure>`:"";
+const card=(r,step)=>{const[url,text,claude,codex]=source(r[0]);return`<article><h4>${step?`Step ${step}: `:""}${T[r[0]]}</h4><p class="name">${r[1]==="c"?"Connector":"Skill"}: <b>${label(r[0])}</b></p><p>${r[2]}</p>${r[4]?`<p class="warn">${r[4]}.</p>`:""}${ex(r[0],"Example")}<h5>Use it when</h5><ul>${r[3].filter(x=>!NOTE.test(x)).map(x=>`<li>${x}</li>`).join("")}</ul>${r[3].some(x=>NOTE.test(x))?`<p><b>Good to know:</b> ${r[3].filter(x=>NOTE.test(x)).join(" ")}</p>`:""}<div class="get"><a href="${url}">${text||"Open on GitHub"}</a><details><summary>How to set it up</summary><p><b>${codex?"Claude":"Where to find it"}:</b> ${claude}</p>${codex?`<p><b>Codex:</b> ${codex}</p>`:""}</details></div></article>`};
+const grid=x=>`<div class="grid">${x}</div>`,tile=(id,name,text,more)=>`<a class="card" href="#${id}"><h4>${name}</h4><p>${text}</p>${COVER[id]?ex(COVER[id]):""}<span>${more}</span></a>`;
+const back='<a class="back" href="#home">← All categories</a>',top=(h,p)=>`${back}<h2 tabindex="-1">${h}</h2><p>${p}</p>`;
+const conn=all.filter(r=>r[1]==="c");
+const home=()=>`<h2>What do you want to do?</h2><p>Choose a category to see its tools.</p><br>${grid(D.map(d=>tile(d[0],d[1],d[2],`See ${d[4].length} tools`)).join(""))}
+<h3>Working on a whole project?</h3><p>These lists put the tools in the order you're likely to need them.</p><br>${grid(Object.keys(K).map(k=>tile(slug(k),k,K[k].slice(0,3).map(n=>T[n]).join(", then ").replace(/, then (.)/g,(_,c)=>", then "+c.toLowerCase())+".",`See all ${K[k].length} steps`)).join(""))}
+<h3>Skills and connectors: what's the difference?</h3>${grid(`<div><h4>Skill</h4><p>Know-how that Claude follows to do a certain kind of work well. This guide lists ${all.length-conn.length}.</p></div><div><h4>Connector</h4><p>A link between Claude and another app or service, such as Gmail or Figma. This guide lists ${conn.length}. <a href="#connectors">See all connectors</a></p></div>`)}<br><p>Setup steps assume you're adding a tool for the first time. Only install tools from people you trust. The example pictures were made for this guide with made-up names and numbers. They show the kind of result to expect and aren't screenshots of the real apps. Tools listed December 29, 2026.</p>`;
+const category=d=>{let h="",open=[];const flush=()=>{if(open.length)h+=grid(open.join(""));open=[]};
+ for(const r of d[4]){if(G[r[0]]){flush();h+=`<h3>${G[r[0]]}</h3>`}open.push(card(r))}flush();
+ return top(d[1],d[2])+`<p class="start">${d[3]}</p>${G[d[4][0][0]]?"":"<br>"}${h}`};
+// Search: drop filler words, trim word endings, add related words, then rank by how well and how rarely words match
+const FILLER=new Set("a an the i im ive id me my mine we our us you your it its is are am was be been being do does did done how what which who whom whose where when why can could should would will may might must to of in on at by for from with without and or but if so as that this these those there here any some all more most much many very really just also not no dont doesnt cant want wants wanted need needs needed like help please make makes making made create get gets getting got give use using find finding let have has had go going know knows say says saying tell thing things something someone people way out up into about before after than then them they their he she his her s t m re ll ve d one new good best business tool tools skill skills connector connectors claude".split(" "));
+const RELATED=`criticize criticise criticism critique critic feedback review judge evaluate assess rate roast opinion honest check audit
+ui ux interface gui frontend layout screen dashboard design usability
+redesign revamp refresh improve polish design
+bad wrong problem issue weak critique
+slow speed fast performance load
+messy tidy clean simplify complicated
+proofread grammar spelling tone edit writing text
+cinematic film effect video
+subtitle caption transcribe
+boring plain ugly nicer beautiful pretty modern polish improve better visual look style design
+website site page webpage homepage landing
+client customer lead prospect buyer
+competitor price pricing cost charge plan compare cheap
+robot robotic ai human natural slop
+mistake bug error wrong broken fix review
+presentation slide deck powerpoint pitch keynote investor
+youtube podcast transcript episode talk
+eat restaurant food dinner lunch cafe nearby
+job hiring career vacancy salary work
+email mail inbox reply answer respond
+blind accessible accessibility disability contrast
+picture image photo illustration drawing
+money spending budget bank finance expense
+google seo ranking rank
+permission approve prompt allow
+phone iphone android widget
+flight hotel travel trip vacation holiday airline
+apartment house home rent property
+discount coupon promo voucher deal
+schedule recurring interval minute hour hourly watch monitor eye
+repeat same again reusable instruction
+spreadsheet excel table sheet csv
+word docx contract letter
+scan scanned pdf receipt
+science scientific study paper research evidence journal
+task todo project issue ticket
+interview survey user
+buy shop shopping product store
+move moving animate animation motion
+hacker safe security vulnerability secure password
+diagram flowchart chart process
+stock share earnings market investing
+chart graph number data plot
+idea brainstorm name concept
+idea plan doubt unsure decide
+news headline article
+remember memory assistant chatgpt
+understand explain learn work
+logo brand color font
+code program software app
+video clip film movie footage reel
+write text copy wording blog post
+voice audio music sound
+faster shortcut keyboard key`.split("\n").map(x=>x.split(" "));
+const stem=w=>w.length<4||w==="news"?w:w.replace(/(ies|ier|iest)$/,"y").replace(/^customers?$/,"client").replace(/(?<=...)(ations?|ings?|ers?|ed|es|s|e|ly)$/,"").replace(/([^aeiouls])\1$/,"$1");
+const words=t=>(t.toLowerCase().replace(/['’]/g,"").match(/[a-z0-9]+/g)||[]);
+const related=new Map;for(const g of RELATED)for(const w of g)related.set(stem(w),new Set([...(related.get(stem(w))||[]),...g.map(stem)]));
+// Words of each tool, weighted by where they appear
+const index=D.flatMap(d=>d[4].map(r=>{const m=new Map;
+ for(const[t,n]of[[T[r[0]]+" "+r[0],3],[SAID[r[0]]||"",2.5],[r[2],2],[r[3].filter(x=>!NOTE.test(x)).join(" "),1.5],[d[1]+" "+d[2],.6]])for(const w of words(t).map(stem))m.set(w,Math.max(m.get(w)||0,n));return[r,m]}));
+// Capped, so one unusual word can't hide tools that match the rest of the sentence
+const rarity=w=>Math.min(2.5,Math.log(1+index.length/(1+index.filter(([,m])=>m.has(w)).length)));
+// Sentences like "criticize my ui": a wish to judge or improve, plus what it's about. These tools get a lift
+const IMPROVE=/^(criti|feedback|review|judg|evaluat|assess|rat(e|ing)$|roast|opinion|honest|check|audit|flaw|weak|wrong|bad$|problem|issue|suggest|advice|expert|improv|better|nice|pretti|pretty|beauti|ugl|boring|plain$|clutter|crowded|messy|polish|redesign|revamp|refresh|modern|professional|good$|visual|tidy|clean|fix|proofread)/;
+const ABOUT=[[/^(ui|ux|gui|interface|screens?|layouts?|designs?|mockups?|dashboards?|(web)?sites?|websites?|(web|home)?pages?|landing|apps?|frontend|visuals?)$/,["impeccable:impeccable","design:design-critique","taste-skill:taste-skill"]],
+[/^(writing|text|copy|article|essay|blog|posts?|grammar|tone|wording|spelling|paragraph)$/,["unslop:unslop","taste-skill:taste-copywriting"]],
+[/^(code|codebase|function|script|commit|pull)$/,["code-review","ponytail:ponytail-review","simplify"]],
+[/^(plan|plans|startup|strategy)$/,["grill-me:grill-me"]],
+[/^(idea|ideas|concept|concepts|name|names|slogan)$/,["grill-me:grill-me","antialgorithm:antialgorithm"]]];
+const search=q=>{const typed=words(q),kept=typed.filter(w=>!FILLER.has(w)),ws=[...new Set((kept.length?kept:typed).map(stem))],raw=typed.at(-1);
+ const ask=ws.map((w,i)=>{const c=new Map([...(related.get(w)||[])].map(x=>[x,.7*rarity(x)]));c.set(w,rarity(w));
+  // The last word may be half typed
+  if(i===ws.length-1&&raw.length>2)for(const[,m]of index)for(const k of m.keys())if(k.startsWith(raw)&&!c.has(k))c.set(k,.7*rarity(k));return c});
+ const hits=index.map(([r,m])=>{let s=0,n=0;for(const c of ask){let b=0;for(const[w,k]of c)if(m.has(w))b=Math.max(b,k*m.get(w));s+=b;n+=b>0}return[r,s*n/ask.length]});
+ const peak=Math.max(...hits.map(x=>x[1])),lift=typed.some(w=>IMPROVE.test(w))?ABOUT.filter(([about])=>typed.some(w=>about.test(w))).slice(-1).flatMap(x=>x[1]):[];
+ for(const h of hits)if(lift.includes(h[0][0]))h[1]+=.7*peak;
+ for(let i=hits.length;i--;)if(!hits[i][1])hits.splice(i,1);
+ hits.sort((a,b)=>b[1]-a[1]);
+ // "I want a connector for…" shows only connectors, and the same for skills
+ const only=["skill","connector"].filter(k=>typed.some(w=>w===k||w===k+"s")),kind=only.length===1&&hits.filter(x=>(x[0][1]==="c")===(only[0]==="connector"));
+ if(kind.length)hits.splice(0,hits.length,...kind);
+ return hits.filter((x,i)=>x[1]>=hits[0][1]*(ws.length>1&&i<4?.3:.5)).slice(0,9).map(x=>x[0])};
+console.assert(["impeccable:impeccable","taste-skill:taste-skill","design:design-critique"].every(n=>search("I want a skill to criticize my ui").slice(0,3).some(r=>r[0]===n)),"search misses design feedback");
+console.assert(search("I want to put subtitles on my video").slice(0,3).some(r=>r[0]==="remotion:remotion-captions")&&!search("zzz").length,"search is off");
+const show=()=>{
+ const q=$("q").value.trim(),id=location.hash.slice(1);
+ if(q){const hit=search(q);
+  $("m").innerHTML=`<h2>${hit.length?`${hit.length} ${hit.length===1?"tool":"tools"} found`:"No tools found"}</h2><p>${hit.length>1?"Best match first.":hit.length?"":"Try saying it another way, or clear the search to see the categories."}</p><br>${grid(hit.map(r=>card(r)).join(""))}`;return}
+ const d=D.find(d=>d[0]===id),k=Object.keys(K).find(k=>slug(k)===id);
+ $("m").innerHTML=d?category(d):k?top(k,"Work through these in order and skip any you don't need.")+"<br>"+grid(K[k].map((n,i)=>card(all.find(r=>r[0]===n),i+1)).join("")):id==="connectors"?top("Apps and services connected to Claude","A connector lets Claude work in another app or service for you.")+"<br>"+grid(conn.map(r=>card(r)).join("")):home()};
+$("q").oninput=show;
+// Play/Pause button on the video examples. Media events don't bubble, so listen in the capture phase
+for(const t of["play","pause"])document.addEventListener(t,e=>{const b=e.target.nextElementSibling;if(b)b.textContent=t==="play"?"Pause":"Play"},true);
+document.addEventListener("click",e=>{const v=e.target.closest(".ex>button")?.previousElementSibling;if(v)v.paused?v.play().catch(()=>{}):v.pause()});
+const go=()=>{$("q").value="";show();scrollTo(0,0);$("m").querySelector("h2[tabindex]")?.focus({preventScroll:true})};
+addEventListener("hashchange",go);
+// A category link must also work when it points at the page already open behind a search
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash)go()});
+show()}</script></body></html>
