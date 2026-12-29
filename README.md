@@ -4,15 +4,21 @@
 
 It covers 104 skills and 17 connectors, sorted into everyday categories, with examples and setup steps. It's free, and there's nothing to install.
 
-![The guide's home page, with a search box above category cards](examples/page.jpg)
+[![The guide's home page, with a search box above category cards](examples/page.jpg)](https://narotia.github.io/Skills-toolkit-index/)
 
 ## Start here
 
-1. **[Download the guide](https://github.com/Narotia/skills-toolkit-index/archive/refs/heads/main.zip)** and unzip it.
-2. Open the folder and double-click **`index.html`**. It opens in your browser.
-3. Type what you want to do in the search box.
+**[Open the guide](https://narotia.github.io/Skills-toolkit-index/)** and type what you want to do in the search box. It works on phones and computers.
+
+<details>
+<summary>Prefer your own copy?</summary>
+
+1. [Download the guide](https://github.com/Narotia/Skills-toolkit-index/archive/refs/heads/main.zip) and unzip it.
+2. Open the folder and double-click `index.html`. It opens in your browser.
 
 Keep the `examples` folder next to `index.html`. The pictures and videos load from it.
+
+</details>
 
 ## What you can type
 
@@ -53,7 +59,7 @@ Only add tools from people you trust, because they can act on your behalf.
 
 ## Suggest a skill or report a mistake
 
-[Open an issue](https://github.com/Narotia/skills-toolkit-index/issues) with the tool's name, its link, and when you'd use it. You don't need to write any code.
+[Open an issue](https://github.com/Narotia/Skills-toolkit-index/issues) with the tool's name, its link, and when you'd use it. You don't need to write any code.
 
 <details>
 <summary>Adding a tool yourself</summary>
