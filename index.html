@@ -42,7 +42,7 @@ article p+p{margin-top:8px}article{display:flex;flex-direction:column}.name{font
 </style></head><body>
 <header><h1><a href="#home" style="text-decoration:none">Skills toolkit index</a></h1>
 <p>Find the right Claude tool for what you want to do.</p>
-<input id="q" type="search" placeholder="Describe what you want to do" aria-label="Describe what you want to do"></header>
+<input id="q" type="search" placeholder="Describe what you want to do" aria-label="Search tools by name, or describe what you want to do" aria-keyshortcuts="/"></header>
 <main id="m" aria-live="polite"></main>
 <script src="examples/examples.js"></script>
 <script>{
@@ -53,6 +53,8 @@ const D=[
 ["impeccable:impeccable","s","Designs, critiques, audits, polishes and animates sites, dashboards and mobile screens.",["You're starting a website, dashboard or app screen and want help from layout to final polish.", "A page works but looks plain, crowded or inconsistent.", "You want a list of design problems before you launch."]],
 ["taste-skill:taste-skill","s","Builds distinctive sites and dashboards with art direction made for your brief, then checks them in a browser.",["You're making a landing page, product page or portfolio that needs its own personality.", "Your current page looks like every other AI-made site.", "You want the design checked on phone and computer sizes in a browser."]],
 ["frontend-design:frontend-design","s","Guidance on visual direction and typography for new or reshaped UI.",["You're building a small page or component and just want better fonts, colors and layout.", "You already have a plan and don't need a full design process."]],
+["taste-skill:taste-brand-mark","s","Draws a one-color logo, wordmark, lockups and favicon for a brand that has none.",["Your new site or project has no logo yet.", "You need a favicon and a simple wordmark that match your page.", "Skip it if the brand already has a logo. Use brand-identity to collect it."]],
+["taste-skill:taste-mascot","s","Draws an original brand character and a small set of poses for a landing page.",["You want a friendly host or guide that shows up across your site.", "Your page needs a character for moments like welcome, success or empty screens.", "Skip it if the brand already has a mascot, or the page needs real photos."]],
 ["antialgorithm:antialgorithm","s","Pushes past the safe, average idea for names, stories, styles and layouts.",["You need a name, slogan, story or visual style and the first ideas feel predictable.", "You've said \"too generic\" or \"seen it before\" about a result.", "Skip it for bug fixes, or when you've already chosen a direction."]],
 ["Framer","c","Creates, edits and publishes Framer websites.",["You want a site built or edited directly in your Framer project.", "You need to update text, pages or sections on a live Framer site.", "Skip it if your site is built somewhere else."]],
 ["design:design-critique","s","Structured feedback on usability, hierarchy and consistency.",["You have a mockup, screenshot or Figma link and want honest feedback.", "You're choosing between two versions of a screen.", "You want layout and usability problems found before anyone builds it."]],
@@ -157,6 +159,7 @@ const D=[
 ["xlsx","s","Creates, cleans and edits Excel and CSV files.",["You have a messy spreadsheet or CSV that needs cleaning.", "You need formulas, totals or charts in Excel.", "You want data turned into a proper spreadsheet file."]],
 ["google-workspace","s","Creates and edits Google Docs, Sheets and Slides.",["The file has to stay in Google Drive.", "You want an existing Google Doc, Sheet or Slides file changed.", "Skip it if any file type will do. Use docs instead."],"Needs a Google Drive connector, which isn't connected"],
 ["dataviz","s","Guides clear, accessible charts and dashboards.",["You have numbers and don't know which kind of chart to use.", "Your chart is hard to read or its colors are confusing.", "You're building a dashboard with several charts."]],
+["taste-skill:taste-data-picture","s","Turns a claim on a page into a simple visual: a trend line, comparison, range, schedule or meter.",["Your landing page makes a claim like \"twice as fast\" and you want readers to see it at a glance.", "You want one clear figure next to a decision, not a full dashboard.", "Skip it for a single number, which reads better as plain text."]],
 ["artifact-emulator","s","Shows Claude a page or deck the way you'll see it.",["Claude made a page, deck or design and you want it checked for visual mistakes.", "Something looks wrong on your screen and you want Claude to see it."]]]],
 ["everyday", "Shopping, travel and everyday searches", "Products, coupons, trips, homes, jobs and local places.","Describe what you need, with your place, dates or budget.",[
 ["Firecrawl:shopping","s","Finds products across stores with price, rating and delivery.",["You know what you need, plus your budget or size, and want good options.", "You've picked a product and want the store with the lowest total price."]],
@@ -187,6 +190,8 @@ const T={
 "impeccable:impeccable": "Design, improve or polish any screen",
 "taste-skill:taste-skill": "Build a site that doesn't look AI-made",
 "frontend-design:frontend-design": "Get lighter design guidance",
+"taste-skill:taste-brand-mark": "Make a simple logo and favicon",
+"taste-skill:taste-mascot": "Give your site a mascot character",
 "antialgorithm:antialgorithm": "Get bolder, less predictable ideas",
 "Framer": "Build and publish a Framer site",
 "design:design-critique": "Get feedback on a design",
@@ -283,6 +288,7 @@ const T={
 "xlsx": "Work with Excel and CSV files",
 "google-workspace": "Work with Google Docs, Sheets and Slides",
 "dataviz": "Turn numbers into charts",
+"taste-skill:taste-data-picture": "Show a claim as a small chart",
 "artifact-emulator": "Have Claude check how a page looks",
 "Firecrawl:shopping": "Find and compare products",
 "Firecrawl:coupon-codes": "Find promo codes",
@@ -364,7 +370,7 @@ const market=(p,name)=>["https://claude.com/marketplace/plugins/"+p,`Open the ${
 // By plugin (text before the colon). Each returns [link, link text, Claude steps, Codex steps]
 const P={
 impeccable:()=>[gh("pbakaus/impeccable"),0,`In your project folder, run ${c("npx impeccable install")}. Reload Claude Code and type ${c("/impeccable init")}.`,`Run ${c("npx impeccable install")} in your project folder. Reload Codex and type ${c("$impeccable init")}.`],
-"taste-skill":n=>[gh("Leonxlnx/taste-skill","skills/"+n),0,plug("Leonxlnx/taste-skill","taste-skill@taste-skill"),codexPlug("Leonxlnx/taste-skill","taste-skill@taste-skill")],
+"taste-skill":n=>[gh("Leonxlnx/taste-skill",["taste-skill","taste-copywriting"].includes(n)?"skills/"+n:"skills/taste-skill/subskills/"+n.slice(6)),0,plug("Leonxlnx/taste-skill","taste-skill@taste-skill"),codexPlug("Leonxlnx/taste-skill","taste-skill@taste-skill")],
 "frontend-design":n=>[gh("anthropics/skills","skills/"+n),0,`In Claude Code, run ${c("/plugin install frontend-design@claude-plugins-official")}.`,inCodex(n)],
 antialgorithm:()=>[gh("mankidev/antialgorithm"),0,`In Claude Code, run ${c("/plugin install antialgorithm --marketplace mankidev/antialgorithm")}.`,`Run ${c("npx skills add mankidev/antialgorithm")} and choose Codex.`],
 design:n=>[gh("anthropics/knowledge-work-plugins","design/skills/"+n),0,plug("anthropics/knowledge-work-plugins","design@knowledge-work-plugins"),inCodex(n)],
@@ -416,28 +422,34 @@ loop:cc("loop","scheduled-tasks"),"update-config":cc("update-config","settings")
 "session-start-hook":()=>[...docs("hooks"),only("Available in Claude Code cloud sessions. Ask for a startup hook for your repository.")]};
 const source=n=>{const[a,b]=n.split(":");return b?P[a](b):O[n](n)};
 // Everyday ways to ask for a tool that its own description doesn't use
-const SAID={"claude-mem":"remember what we did last time yesterday previous session forgets forgetting keeps forgetting my project long term persistent memory context history pick up where i left off","Firecrawl:seo-audit":"check my website for broken links google ranking","design:accessibility-review":"people who cant see well poor eyesight glasses","impeccable:impeccable":"criticize my ui beautiful design feedback ugly better visuals look nicer website app modern redesign","design:design-critique":"criticize my ui ux app website landing page feedback review ugly","taste-skill:taste-skill":"criticize my ui design landing page beautiful redesign better visuals unique website looks the same as others","Firecrawl:design":"copy the style of a website","design:design-system":"buttons look the same everywhere consistent","antialgorithm:antialgorithm":"come up with better original creative ideas brainstorm is my idea any good ideas for a brand name slogan",
+const SAID={"taste-skill:taste-brand-mark":"make me a logo icon favicon symbol","taste-skill:taste-mascot":"cartoon character figure for my website","taste-skill:taste-data-picture":"show my numbers visually on my landing page graph","claude-mem":"remember what we did last time yesterday previous session forgets forgetting keeps forgetting my project long term persistent memory context history pick up where i left off","Firecrawl:seo-audit":"check my website for broken links google ranking","design:accessibility-review":"people who cant see well poor eyesight glasses","impeccable:impeccable":"criticize my ui beautiful design feedback ugly better visuals look nicer website app modern redesign","design:design-critique":"criticize my ui ux app website landing page feedback review ugly","taste-skill:taste-skill":"criticize my ui design landing page beautiful redesign better visuals unique website looks the same as others","Firecrawl:design":"copy the style of a website","design:design-system":"buttons look the same everywhere consistent","antialgorithm:antialgorithm":"come up with better original creative ideas brainstorm is my idea any good ideas for a brand name slogan",
 "Figma:figma-design-to-code":"turn figma design into working website code","Figma:figma-use-motion":"make my logo move animate","taste-skill:taste-copywriting":"proofread my article write better text for my homepage website","Higgsfield MCP":"cinematic make a picture image photo of video from words generate music song","remotion:remotion-best-practices":"make a video with code",
 "ponytail:ponytail-review":"criticize my code slow app","ponytail:ponytail-audit":"criticize my code slow app","frontend-design:frontend-design":"beautiful ui interface","unslop:unslop":"proofread my article blog post","HyperFrames by HeyGen":"cinematic video effects","code-review":"criticize check my code for mistakes bugs","graphify:graphify":"explain how this project code works","Graphify":"explain how this project code works","simplify":"code too long complicated messy","deep-research":"research a topic in depth market","design:user-research":"interview my users questions to ask customers","design:research-synthesis":"how people feel about my product feedback reviews survey answers",
 "Firecrawl:find-leads":"find new clients customers prospects","Firecrawl:enrich-lead":"who works at company job title","Firecrawl:prices-and-plans":"competitors charge","grill-me:grill-me":"criticize my business idea is my idea any good question my plan","Gmail":"answer my emails write a reply send email","Slack":"send a message to my team chat","morning":"summary of my day calendar",
 "pdf":"sign fill in a pdf form scanned document","docx":"edit word document contract","xlsx":"budget spreadsheet formulas","pptx":"presentation slides for investors","Firecrawl:shopping":"compare laptops buy cheap product gift","Firecrawl:local-businesses":"where should i eat plumber dentist near me","Firecrawl:property-listings":"apartment house to rent buy with my dog","skill-creator":"i keep repeating the same instructions teach claude","loop":"keep an eye on keep checking every few minutes","update-config":"always do this automatically settings"};
 // Picture on each category tile
 const COVER={websites:"impeccable:impeccable",figma:"Figma",writing:"unslop:unslop",video:"HyperFrames by HeyGen",code:"code-review",research:"deep-research",business:"Firecrawl:find-leads",planning:"Linear",documents:"xlsx",everyday:"Firecrawl:local-businesses",setup:"iphone-widget-builder"};
+// Date each tool was added after the first list on December 29, 2026. One batch per day, newest last
+const ADDED={"taste-skill:taste-brand-mark":"2026-12-30","taste-skill:taste-mascot":"2026-12-30","taste-skill:taste-data-picture":"2026-12-30"};
 const $=i=>document.getElementById(i),all=D.flatMap(d=>d[4]),slug=k=>"project-"+k.toLowerCase().replace(/\W+/g,"-");
 console.assert(new Set(all.map(r=>r[0])).size===all.length,"duplicate tool");
 for(const r of all){console.assert(T[r[0]],"tool has no title",r[0]);console.assert(/^https:/.test(source(r[0])[0]),"tool has no link",r[0])}
-for(const n of [...Object.values(K).flat(),...Object.keys(T),...Object.keys(G),...Object.keys(EX),...Object.keys(SAID),...Object.values(COVER)])console.assert(all.some(r=>r[0]===n),"unknown tool",n);
+for(const n of [...Object.values(K).flat(),...Object.keys(T),...Object.keys(G),...Object.keys(EX),...Object.keys(SAID),...Object.values(COVER),...Object.keys(ADDED)])console.assert(all.some(r=>r[0]===n),"unknown tool",n);
 const label=n=>{const[a,b]=n.split(":");return!b?a:["design","firecrawl"].includes(b)?a+" "+b:b};
 // "Use it when" lines that are really cautions or facts
 const NOTE=/^(Skip|It |Most|Generating|Say |The numbers|Your repository|You rarely|This page)/;
 const ex=(n,cap)=>EX[n]?`<figure><div class="ex"${EX[n].startsWith("<video")?"":` role="img" aria-label="Example: ${T[n]}"`}>${EX[n]}</div>${cap?`<figcaption>${cap}</figcaption>`:""}</figure>`:"";
-const card=(r,step)=>{const[url,text,claude,codex]=source(r[0]);return`<article><h4>${step?`Step ${step}: `:""}${T[r[0]]}</h4><p class="name">${r[1]==="c"?"Connector":"Skill"}: <b>${label(r[0])}</b></p><p>${r[2]}</p>${r[4]?`<p class="warn">${r[4]}.</p>`:""}${ex(r[0],"Example")}<h5>Use it when</h5><ul>${r[3].filter(x=>!NOTE.test(x)).map(x=>`<li>${x}</li>`).join("")}</ul>${r[3].some(x=>NOTE.test(x))?`<p><b>Good to know:</b> ${r[3].filter(x=>NOTE.test(x)).join(" ")}</p>`:""}<div class="get"><a href="${url}">${text||"Open on GitHub"}</a><details><summary>How to set it up</summary><p><b>${codex?"Claude":"Where to find it"}:</b> ${claude}</p>${codex?`<p><b>Codex:</b> ${codex}</p>`:""}</details></div></article>`};
+const catOf=new Map(D.flatMap(d=>d[4].map(r=>[r[0],d]))),day=d=>new Date(d+"T12:00Z").toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric",timeZone:"UTC"});
+const fresh=n=>ADDED[n]&&Date.now()-new Date(ADDED[n]+"T00:00Z")<8*864e5,latest=Object.values(ADDED).sort().at(-1);
+// where: also name the tool's category, for search results and the new-tools list
+const card=(r,step,where)=>{const[url,text,claude,codex]=source(r[0]);return`<article><h4>${step?`Step ${step}: `:""}${T[r[0]]}</h4><p class="name">${r[1]==="c"?"Connector":"Skill"}: <b>${label(r[0])}</b>${fresh(r[0])?' <span class="tag g">New</span>':""}${where?` in <a href="#${catOf.get(r[0])[0]}">${catOf.get(r[0])[1]}</a>`:""}</p><p>${r[2]}</p>${r[4]?`<p class="warn">${r[4]}.</p>`:""}${ex(r[0],"Example")}<h5>Use it when</h5><ul>${r[3].filter(x=>!NOTE.test(x)).map(x=>`<li>${x}</li>`).join("")}</ul>${r[3].some(x=>NOTE.test(x))?`<p><b>Good to know:</b> ${r[3].filter(x=>NOTE.test(x)).join(" ")}</p>`:""}<div class="get"><a href="${url}">${text||"Open on GitHub"}</a><details><summary>How to set it up</summary><p><b>${codex?"Claude":"Where to find it"}:</b> ${claude}</p>${codex?`<p><b>Codex:</b> ${codex}</p>`:""}</details></div></article>`};
 const grid=x=>`<div class="grid">${x}</div>`,tile=(id,name,text,more)=>`<a class="card" href="#${id}"><h4>${name}</h4><p>${text}</p>${COVER[id]?ex(COVER[id]):""}<span>${more}</span></a>`;
 const back='<a class="back" href="#home">← All categories</a>',top=(h,p)=>`${back}<h2 tabindex="-1">${h}</h2><p>${p}</p>`;
 const conn=all.filter(r=>r[1]==="c");
 const home=()=>`<h2>What do you want to do?</h2><p>Choose a category to see its tools.</p><br>${grid(D.map(d=>tile(d[0],d[1],d[2],`See ${d[4].length} tools`)).join(""))}
+${latest?`<h3>Recently added</h3><p>${Object.keys(ADDED).length} tools added since December 29, the latest on ${day(latest)}. <a href="#new">See what's new</a></p>`:""}
 <h3>Working on a whole project?</h3><p>These lists put the tools in the order you're likely to need them.</p><br>${grid(Object.keys(K).map(k=>tile(slug(k),k,K[k].slice(0,3).map(n=>T[n]).join(", then ").replace(/, then (.)/g,(_,c)=>", then "+c.toLowerCase())+".",`See all ${K[k].length} steps`)).join(""))}
-<h3>Skills and connectors: what's the difference?</h3>${grid(`<div><h4>Skill</h4><p>Know-how that Claude follows to do a certain kind of work well. This guide lists ${all.length-conn.length}.</p></div><div><h4>Connector</h4><p>A link between Claude and another app or service, such as Gmail or Figma. This guide lists ${conn.length}. <a href="#connectors">See all connectors</a></p></div>`)}<br><p>Setup steps assume you're adding a tool for the first time. Only install tools from people you trust. The example pictures were made for this guide with made-up names and numbers. They show the kind of result to expect and aren't screenshots of the real apps. Tools listed December 29, 2026.</p>`;
+<h3>Skills and connectors: what's the difference?</h3>${grid(`<div><h4>Skill</h4><p>Know-how that Claude follows to do a certain kind of work well. This guide lists ${all.length-conn.length}.</p></div><div><h4>Connector</h4><p>A link between Claude and another app or service, such as Gmail or Figma. This guide lists ${conn.length}. <a href="#connectors">See all connectors</a></p></div>`)}<br><p>Setup steps assume you're adding a tool for the first time. Only install tools from people you trust. The example pictures were made for this guide with made-up names and numbers. They show the kind of result to expect and aren't screenshots of the real apps. Tools first listed December 29, 2026${latest?`, last updated ${day(latest)}`:""}.</p>`;
 const category=d=>{let h="",open=[];const flush=()=>{if(open.length)h+=grid(open.join(""));open=[]};
  for(const r of d[4]){if(G[r[0]]){flush();h+=`<h3>${G[r[0]]}</h3>`}open.push(card(r))}flush();
  return top(d[1],d[2])+`<p class="start">${d[3]}</p>${G[d[4][0][0]]?"":"<br>"}${h}`};
@@ -528,13 +540,17 @@ const search=q=>{const typed=words(q),kept=typed.filter(w=>!FILLER.has(w)),ws=[.
  return hits.filter((x,i)=>x[1]>=hits[0][1]*(ws.length>1&&i<4?.3:.5)).slice(0,9).map(x=>x[0])};
 console.assert(["impeccable:impeccable","taste-skill:taste-skill","design:design-critique"].every(n=>search("I want a skill to criticize my ui").slice(0,3).some(r=>r[0]===n)),"search misses design feedback");
 console.assert(search("I want to put subtitles on my video").slice(0,3).some(r=>r[0]==="remotion:remotion-captions")&&!search("zzz").length,"search is off");
+const added=()=>top("Recently added","Tools added after the first list on December 29, 2026, newest first.")+[...new Set(Object.values(ADDED))].sort().reverse().map(d=>`<h3>${day(d)}</h3>`+grid(Object.keys(ADDED).filter(n=>ADDED[n]===d).map(n=>card(all.find(r=>r[0]===n),0,1)).join(""))).join("");
 const show=()=>{
  const q=$("q").value.trim(),id=location.hash.slice(1);
  if(q){const hit=search(q);
-  $("m").innerHTML=`<h2>${hit.length?`${hit.length} ${hit.length===1?"tool":"tools"} found`:"No tools found"}</h2><p>${hit.length>1?"Best match first.":hit.length?"":"Try saying it another way, or clear the search to see the categories."}</p><br>${grid(hit.map(r=>card(r)).join(""))}`;return}
+  $("m").innerHTML=`<h2>${hit.length?`${hit.length} ${hit.length===1?"tool":"tools"} found`:"No tools found"}</h2><p>${hit.length>1?"Best match first.":hit.length?"":"Try saying it another way, or clear the search to see the categories."}</p><br>${grid(hit.map(r=>card(r,0,1)).join(""))}`;return}
  const d=D.find(d=>d[0]===id),k=Object.keys(K).find(k=>slug(k)===id);
- $("m").innerHTML=d?category(d):k?top(k,"Work through these in order and skip any you don't need.")+"<br>"+grid(K[k].map((n,i)=>card(all.find(r=>r[0]===n),i+1)).join("")):id==="connectors"?top("Apps and services connected to Claude","A connector lets Claude work in another app or service for you.")+"<br>"+grid(conn.map(r=>card(r)).join("")):home()};
-$("q").oninput=show;
+ $("m").innerHTML=d?category(d):k?top(k,"Work through these in order and skip any you don't need.")+"<br>"+grid(K[k].map((n,i)=>card(all.find(r=>r[0]===n),i+1)).join("")):id==="new"?added():id==="connectors"?top("Apps and services connected to Claude","A connector lets Claude work in another app or service for you.")+"<br>"+grid(conn.map(r=>card(r)).join("")):home()};
+$("q").oninput=show;$("q").placeholder=`Search ${all.length} tools by name, or describe what you want to do`;
+// "/" jumps to the search box from anywhere, Escape clears it
+document.addEventListener("keydown",e=>{if(e.key==="/"&&!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)&&!e.target.isContentEditable){e.preventDefault();$("q").focus()}});
+$("q").addEventListener("keydown",e=>{if(e.key==="Escape"&&$("q").value){$("q").value="";show()}});
 // Play/Pause button on the video examples. Media events don't bubble, so listen in the capture phase
 for(const t of["play","pause"])document.addEventListener(t,e=>{const b=e.target.nextElementSibling;if(b)b.textContent=t==="play"?"Pause":"Play"},true);
 document.addEventListener("click",e=>{const v=e.target.closest(".ex>button")?.previousElementSibling;if(v)v.paused?v.play().catch(()=>{}):v.pause()});
