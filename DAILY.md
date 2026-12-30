@@ -1,6 +1,6 @@
-# Daily additions
+# Additions log
 
-At least 3 new skills are added each day. Each one gets the same parts as the existing tools: an entry in `D` (in the right category, with "what it does" and "use it when" lines), a title in `T`, a source link and setup steps (`P` or `O`), everyday search words in `SAID`, and the date in `ADDED`. Only real, public skills are added, each linked to its source.
+Each new skill gets the same parts as the existing tools: an entry in `D` (in the right category, with "what it does" and "use it when" lines), a title in `T`, a source link and setup steps (`P` or `O`), everyday search words in `SAID`, and the date in `ADDED`. Only real, public skills are added, each linked to its source.
 
 After editing, open `index.html` and check the browser console for warnings.
 
@@ -12,7 +12,7 @@ After editing, open `index.html` and check the browser console for warnings.
 | 2026-12-30 | taste-skill:taste-mascot | Design websites and app screens | Leonxlnx/taste-skill, skills/taste-skill/subskills/mascot |
 | 2026-12-30 | taste-skill:taste-data-picture | Create documents, PDFs, slides and spreadsheets | Leonxlnx/taste-skill, skills/taste-skill/subskills/data-picture |
 
-## Candidates for the next days
+## Candidates to add next
 
 Check each source again before adding it, since repositories change.
 
