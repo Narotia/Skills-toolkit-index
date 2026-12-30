@@ -34,7 +34,7 @@ Write it the way you'd say it. The best match comes first.
 
 You can also type just a name, such as `mascot`. Results update as you type, and each one shows its category. Press **/** from anywhere to jump to the search box, and **Esc** to clear it.
 
-New tools are added every day. They carry a **New** tag for a week, and **Recently added** on the home page lists them by date.
+New tools are added regularly. They carry a **New** tag for a week, and **Recently added** on the home page lists them by date.
 
 You can also pick a category, or follow a project list such as "Website or landing page" to see which tools to use, in order.
 
@@ -55,7 +55,7 @@ Only add tools from people you trust, because they can act on your behalf.
 
 **Does the search use AI or send my words anywhere?** No. It runs inside your browser. The page only goes online to load its font from Google Fonts, or when you click a link.
 
-**Is everything up to date?** Tools were first listed on December 29, 2026, and new ones are added in daily batches. The bottom of the home page shows the last update. Names, links and steps can change.
+**Is everything up to date?** Tools were first listed on December 29, 2026, and new ones are added regularly. The bottom of the home page shows the last update. Names, links and steps can change.
 
 **A setup step didn't work. What now?** The steps come from each maker's instructions or the general Codex method, and they haven't all been tested. Follow the link on the card for the latest version, and please open an issue here.
 
@@ -82,6 +82,10 @@ Edit these lists, then open a pull request:
 Open `index.html` and check your browser's console. It reports duplicate tools, missing titles and missing links.
 
 </details>
+
+## Who made this
+
+Made by Nahom Kelbessa, a software engineer. You can find me on [GitHub](https://github.com/Narotia).
 
 ## License
 

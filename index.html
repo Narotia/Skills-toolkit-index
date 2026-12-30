@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Skills toolkit index</title>
+<meta name="description" content="Type what you want to do and find the right Claude skill or connector, with examples and setup steps. Free, nothing to install.">
+<link rel="canonical" href="https://narotia.github.io/Skills-toolkit-index/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://narotia.github.io/Skills-toolkit-index/">
+<meta property="og:title" content="Skills toolkit index: find the right Claude tool"><meta property="og:description" content="Type what you want to do and find the right Claude skill or connector, with examples and setup steps. Free, nothing to install.">
+<meta property="og:image" content="https://narotia.github.io/Skills-toolkit-index/examples/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The guide's home page, with a search box above category cards"><meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="A guide to Claude skills and connectors, sorted by what you want to get done. Each tool has a picture or short video example, when to use it, a link to its source, and setup steps for Claude and Codex. Open one category at a time, follow a tool list for a project, or describe what you want in a sentence to get the best matches first. Warm apricot page with cream cards. Also: tool catalog, skills cheat sheet, connector list.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap">
 <style>
@@ -146,18 +152,18 @@ const D=[
 ["Asana","c","Manages tasks, projects, portfolios and status updates.",["Your tasks and deadlines are in Asana.", "You want a list of steps turned into tasks for you or a team.", "You need to see what's due or late."]],
 ["Gmail","c","Searches, drafts, sends, labels and summarizes email.",["You need to find an old message or catch up on a long conversation.", "You want a reply drafted for you to check.", "Your inbox needs sorting with labels."]],
 ["morning","s","Creates a morning brief, once or every weekday.",["You want your day in one page before you start work.", "You'd like it ready automatically every weekday."]],
-["Slack","c","Team messaging, included with the design plugin.",["Your team talks in Slack and you need to find a decision or catch up on a channel.", "You want an update written and posted."],"Didn't connect when this list was made"],
-["Atlassian","c","Jira and Confluence, included with the design plugin.",["Your team tracks work in Jira or keeps documents in Confluence.", "You want an issue created or updated from your notes."],"Didn't connect when this list was made"],
-["Intercom","c","Customer conversations, included with the design plugin.",["You run support in Intercom and want to know what customers keep asking about.", "You want real customer feedback to guide a design or product decision."],"Didn't connect when this list was made"]]],
+["Slack","c","Team messaging, included with the design plugin.",["Your team talks in Slack and you need to find a decision or catch up on a channel.", "You want an update written and posted."]],
+["Atlassian","c","Jira and Confluence, included with the design plugin.",["Your team tracks work in Jira or keeps documents in Confluence.", "You want an issue created or updated from your notes."]],
+["Intercom","c","Customer conversations, included with the design plugin.",["You run support in Intercom and want to know what customers keep asking about.", "You want real customer feedback to guide a design or product decision."]]]],
 ["documents", "Create documents, PDFs, slides and spreadsheets", "Make or edit files, share documents, and build charts.","Start with <b>docs</b>, unless you need a specific file type.",[
 ["docs","s","Creates editable, shareable documents that export to Word or PDF.",["You need a report, proposal, resume, contract or guide.", "Other people will edit or comment on it.", "You might need it as Word or PDF later."]],
 ["Claude Docs","c","Built-in service that stores and edits those documents.",["You want to keep working on a document that Claude made for you.", "You rarely need to choose this yourself. It works whenever you ask for a document."]],
-["Claude artifacts","c","Built-in service for web pages, decks, designs, sheets and whiteboards.",["You want something you can open and use, such as a calculator, dashboard, slide deck or small site.", "You want to share the result with a link.", "This page is one."]],
+["Claude artifacts","c","Built-in service for web pages, decks, designs, sheets and whiteboards.",["You want something you can open and use, such as a calculator, dashboard, slide deck or small site.", "You want to share the result with a link."]],
 ["docx","s","Creates and edits Word files, including tracked changes.",["Someone specifically asked for a Word file.", "You have a Word document to edit, including its tracked changes and comments.", "You need to fill in a Word template."]],
 ["pdf","s","Reads, merges, splits, fills, creates and scans PDFs.",["You need to pull text or tables out of a PDF.", "You want PDFs merged, split, rotated or filled in.", "You have a scan and want its text to be searchable."]],
 ["pptx","s","Creates and edits PowerPoint files.",["You need a real PowerPoint file to send or present.", "You have a deck to update, combine or turn into notes.", "You must use a company template."]],
 ["xlsx","s","Creates, cleans and edits Excel and CSV files.",["You have a messy spreadsheet or CSV that needs cleaning.", "You need formulas, totals or charts in Excel.", "You want data turned into a proper spreadsheet file."]],
-["google-workspace","s","Creates and edits Google Docs, Sheets and Slides.",["The file has to stay in Google Drive.", "You want an existing Google Doc, Sheet or Slides file changed.", "Skip it if any file type will do. Use docs instead."],"Needs a Google Drive connector, which isn't connected"],
+["google-workspace","s","Creates and edits Google Docs, Sheets and Slides.",["The file has to stay in Google Drive.", "You want an existing Google Doc, Sheet or Slides file changed.", "Skip it if any file type will do. Use docs instead."],"Needs the Google Drive connector"],
 ["dataviz","s","Guides clear, accessible charts and dashboards.",["You have numbers and don't know which kind of chart to use.", "Your chart is hard to read or its colors are confusing.", "You're building a dashboard with several charts."]],
 ["taste-skill:taste-data-picture","s","Turns a claim on a page into a simple visual: a trend line, comparison, range, schedule or meter.",["Your landing page makes a claim like \"twice as fast\" and you want readers to see it at a glance.", "You want one clear figure next to a decision, not a full dashboard.", "Skip it for a single number, which reads better as plain text."]],
 ["artifact-emulator","s","Shows Claude a page or deck the way you'll see it.",["Claude made a page, deck or design and you want it checked for visual mistakes.", "Something looks wrong on your screen and you want Claude to see it."]]]],
@@ -169,7 +175,7 @@ const D=[
 ["Firecrawl:property-listings","s","Finds rentals, homes for sale and commercial space.",["You're looking for a place to rent or buy within a budget.", "You want to know what nearby homes sold for.", "You need office or warehouse space."]],
 ["Firecrawl:job-postings","s","Finds current openings on career pages and job boards.",["You're looking for a job that fits your skills, pay or location.", "You want remote work.", "You want to see which companies are hiring for a role."]],
 ["Firecrawl:fantasy-sports","s","Helps with lineups, waivers, trades and drafts.",["You can't decide who to start or sit this week.", "You've been offered a trade and want it checked.", "You're preparing for a draft."]],
-["Personal Finance","c","Reads the bank accounts you've linked to Claude.",["You want to know where your money went last month.", "You want to find subscriptions or unusual charges.", "You're planning a budget from your real spending."],"Not available in Claude Code sessions like this one. Open it from the Personal Finance page"]]],
+["Personal Finance","c","Reads the bank accounts you've linked to Claude.",["You want to know where your money went last month.", "You want to find subscriptions or unusual charges.", "You're planning a budget from your real spending."],"Not available in Claude Code. Open it in the Claude app"]]],
 ["setup", "Customize Claude and connect it to your devices", "Save your own workflows, change settings, or let Claude use your browser.","Start with <b>skill-creator</b> when you keep repeating the same instructions.",[
 ["skill-creator","s","Creates, improves and tests your own skills.",["You keep giving Claude the same instructions.", "You want your own style, checklist or process saved as a skill.", "A skill you have doesn't start when it should."]],
 ["loop","s","Repeats a prompt on an interval.",["You're waiting for something, such as a deploy, and want it checked regularly.", "You want the same task repeated while your session is open."]],
@@ -341,7 +347,7 @@ const G={
 "grill-me:grill-me": "Think it through",
 "Notion": "Keep track of the work",
 "Gmail": "Email and daily overview",
-"Slack": "Not connected right now",
+"Slack": "Team chat, issues and customer support",
 "docs": "Documents and pages to share",
 "docx": "A specific type of file",
 "dataviz": "Charts and visual checks",
@@ -381,7 +387,7 @@ caveman:n=>[gh("akramsystems/caveman","skills/caveman"),0,plug("akramsystems/cav
 remotion:n=>[gh("remotion-dev/claude-code-plugin","skills/"+n),0,'Follow <a href="https://www.remotion.dev/docs/agents/claude-code-plugin">Remotion\'s Claude plugin guide</a>, then describe your video.',`Run ${c("npx skills add remotion-dev/skills")} and choose Codex.`],
 ponytail:n=>[gh("DietrichGebert/ponytail","skills/"+n),0,plug("DietrichGebert/ponytail","ponytail@ponytail"),codexPlug("DietrichGebert/ponytail","ponytail@ponytail")+` Then open ${c("/hooks")}, trust its two hooks and start a new thread.`],
 graphify:()=>[gh("Graphify-Labs/graphify-claude-plugin"),0,plug("Graphify-Labs/graphify-claude-plugin","graphify@graphify"),mcp("graphify","https://api.graphify.com/mcp")+" This adds the connector, not the skill."],
-"grill-me":()=>[gh("mattpocock/skills","skills/productivity/grill-me"),0,`In Claude Code, run ${c("/plugin install mattpocock-skills@claude-plugins-official")}. Your copy doesn't name its source. This is the closest public match, so the wording differs a little.`,codexPlug("mattpocock/skills","mattpocock-skills@mattpocock")]};
+"grill-me":()=>[gh("mattpocock/skills","skills/productivity/grill-me"),0,`In Claude Code, run ${c("/plugin install mattpocock-skills@claude-plugins-official")}.`,codexPlug("mattpocock/skills","mattpocock-skills@mattpocock")]};
 // Tools without a plugin prefix
 const cc=(cmd,p="commands")=>()=>[...docs(p),only(`Already in Claude Code. Type ${c("/"+cmd)}.`)],file=n=>[gh("anthropics/skills","skills/"+n),0,`Built into Claude. Attach or describe the file you need. In Claude Code, run ${c("/plugin marketplace add anthropics/skills")}, then ${c("/plugin install document-skills@anthropic-agent-skills")}.`,inCodex(n)];
 const O={
@@ -391,7 +397,7 @@ Figma:()=>[...market("figma-connector","Figma"),app,mcp("figma","https://mcp.fig
 "HyperFrames by HeyGen":()=>[...market("hyperframes-connector","HyperFrames"),app,codexPlug("heygen-com/hyperframes","hyperframes@hyperframes")],
 Graphify:()=>[...market("graphify","Graphify"),app+" Then add your repository in Graphify.",mcp("graphify","https://api.graphify.com/mcp")],
 Firecrawl:()=>[...market("firecrawl-connector","Firecrawl"),app,`Run ${c("npx skills add firecrawl/skills")} and choose Codex.`],
-"Perplexity MCP":()=>[...market("perplexity-computer","Perplexity Computer"),app+" Yours was added by hand, so its tools may differ from this listing.",'Follow <a href="https://docs.perplexity.ai/docs/getting-started/integrations/mcp-server">Perplexity\'s MCP guide</a>. It needs a paid API key.'],
+"Perplexity MCP":()=>[...market("perplexity-computer","Perplexity Computer"),app,'Follow <a href="https://docs.perplexity.ai/docs/getting-started/integrations/mcp-server">Perplexity\'s MCP guide</a>. It needs a paid API key.'],
 Notion:()=>[...market("notion-connector","Notion"),app,mcp("notion","https://mcp.notion.com/mcp")],
 Linear:()=>[...market("linear-connector","Linear"),app,mcp("linear","https://mcp.linear.app/mcp")],
 Asana:()=>[...market("asana-connector","Asana"),app,dir],
@@ -437,7 +443,7 @@ for(const r of all){console.assert(T[r[0]],"tool has no title",r[0]);console.ass
 for(const n of [...Object.values(K).flat(),...Object.keys(T),...Object.keys(G),...Object.keys(EX),...Object.keys(SAID),...Object.values(COVER),...Object.keys(ADDED)])console.assert(all.some(r=>r[0]===n),"unknown tool",n);
 const label=n=>{const[a,b]=n.split(":");return!b?a:["design","firecrawl"].includes(b)?a+" "+b:b};
 // "Use it when" lines that are really cautions or facts
-const NOTE=/^(Skip|It |Most|Generating|Say |The numbers|Your repository|You rarely|This page)/;
+const NOTE=/^(Skip|It |Most|Generating|Say |The numbers|Your repository|You rarely)/;
 const ex=(n,cap)=>EX[n]?`<figure><div class="ex"${EX[n].startsWith("<video")?"":` role="img" aria-label="Example: ${T[n]}"`}>${EX[n]}</div>${cap?`<figcaption>${cap}</figcaption>`:""}</figure>`:"";
 const catOf=new Map(D.flatMap(d=>d[4].map(r=>[r[0],d]))),day=d=>new Date(d+"T12:00Z").toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric",timeZone:"UTC"});
 const fresh=n=>ADDED[n]&&Date.now()-new Date(ADDED[n]+"T00:00Z")<8*864e5,latest=Object.values(ADDED).sort().at(-1);
