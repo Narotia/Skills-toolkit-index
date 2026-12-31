@@ -11,6 +11,9 @@ After editing, open `index.html` and check the browser console for warnings.
 | 2026-12-30 | taste-skill:taste-brand-mark | Design websites and app screens | Leonxlnx/taste-skill, skills/taste-skill/subskills/brand-mark |
 | 2026-12-30 | taste-skill:taste-mascot | Design websites and app screens | Leonxlnx/taste-skill, skills/taste-skill/subskills/mascot |
 | 2026-12-30 | taste-skill:taste-data-picture | Create documents, PDFs, slides and spreadsheets | Leonxlnx/taste-skill, skills/taste-skill/subskills/data-picture |
+| 2026-12-31 | algorithmic-art | Make videos, images and audio | anthropics/skills, skills/algorithmic-art |
+| 2026-12-31 | canvas-design | Make videos, images and audio | anthropics/skills, skills/canvas-design |
+| 2026-12-31 | mcp-builder | Build, understand and check code | anthropics/skills, skills/mcp-builder |
 
 ## Candidates to add next
 
@@ -18,4 +21,5 @@ Check each source again before adding it, since repositories change.
 
 - taste-skill:taste-illustrate (Leonxlnx/taste-skill, subskills/illustrate): draws product or game artwork for an illustrated page
 - taste-skill:taste-image-direction (Leonxlnx/taste-skill, subskills/image-direction): arranges photos into an editorial sequence
-- anthropics/skills: algorithmic-art, canvas-design, brand-guidelines, theme-factory, internal-comms, doc-coauthoring, mcp-builder, webapp-testing, web-artifacts-builder, slack-gif-creator
+- anthropics/skills: theme-factory, brand-guidelines, internal-comms, doc-coauthoring, webapp-testing, web-artifacts-builder, slack-gif-creator
+- genjutsu (AThevon/genjutsu): cast, paint, kai and bunshin, for motion and visual design

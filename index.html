@@ -97,6 +97,8 @@ const D=[
 ["video", "Make videos, images and audio", "Generate new media, add effects to your clips, or build videos with code.","Start with <b>Higgsfield</b> to generate footage or images, <b>HyperFrames</b> to add effects to your own clip, or <b>Remotion</b> to build video with code.",[
 ["Higgsfield MCP","c","Generates images, video, audio, voices, 3D and ads. Also upscales, reframes and removes backgrounds.",["You need an image, video clip, voice, sound or 3D model made from a description.", "You want product ads or social content without filming.", "You have a picture or video to upscale, resize or remove the background from.", "Generating uses Higgsfield credits."]],
 ["HyperFrames by HeyGen","c","Adds ready-made motion effects to your own clip, with a share page and MP4.",["You already have a clip and want moving titles, captions or an eye-catching opening.", "You want an effect such as a title you walk in front of.", "Skip it if you need new footage. Use Higgsfield for that."]],
+["algorithmic-art","s","Makes generative art with code: flow fields, particles and patterns you can tweak with sliders.",["You want an abstract background, poster or animation that no stock site has.", "You like the look of flow fields or particle art and want your own version.", "You want to try different seeds and settings until a piece feels right."]],
+["canvas-design","s","Designs a finished poster or art piece as a PNG or PDF, starting from a short design idea.",["You need a poster, cover or single image for print or sharing.", "You want a still design with a clear style, not a photo or a video.", "Skip it for slides or multi-page documents. Use pptx or docs instead."]],
 ["remotion:remotion-best-practices","s","Sends Claude to the right Remotion skill.",["You want to make a video with Remotion and don't know which skill to pick.", "Your video needs several things at once, such as captions, charts and music."]],
 ["remotion:remotion-create","s","Creates a new Remotion video.",["You have an idea for a coded video but no project yet.", "You want the starting files set up, with a first scene to build on."]],
 ["remotion:remotion-markup","s","Best practices for content, animation and effects.",["You're adding text, images or transitions to a Remotion video.", "Your animation looks stiff, or the timing feels off."]],
@@ -126,6 +128,7 @@ const D=[
 ["ponytail:ponytail-help","s","Quick reference for ponytail levels and commands.",["You don't remember which ponytail command does what.", "You want to make it more or less strict, or turn it off."]],
 ["Firecrawl:read-docs","s","Reads current official docs, release notes and API references.",["You're using a library or API and want current instructions, not old ones.", "You're upgrading and need to know what changed.", "You got an error message from a tool or package."]],
 ["claude-api","s","Reference for the Claude API, SDKs and models.",["You're adding Claude to your own app or website.", "You need to compare Claude models, prices or limits.", "You're moving an app to a newer Claude model."]],
+["mcp-builder","s","Guides you through building your own MCP server, so Claude can use an app or API that has no connector yet.",["The service you use has no connector and you want Claude to work with it.", "You're turning your own API into tools Claude can call.", "You're building a server in Python or TypeScript and want sensible tool names and error handling."]],
 ["init","s","Creates a CLAUDE.md that explains your codebase to Claude.",["You're using Claude Code in a project for the first time.", "Claude keeps asking how to run, test or find things in your project."]]]],
 ["research", "Research a topic and find facts", "Quick answers, full reports, news, studies and user feedback.","Start with <b>Firecrawl</b> for a quick lookup, or <b>deep-research</b> for a full report.",[
 ["Firecrawl","c","Searches the web, reads pages, and pulls structured data.",["You need today's information, not what Claude remembers.", "You have a link and want the page read, summarized or turned into data.", "You want to use any of the Firecrawl skills on this site.", "Most lookups use Firecrawl credits."]],
@@ -231,6 +234,8 @@ const T={
 "caveman:caveman": "Get very short, simple answers",
 "Higgsfield MCP": "Generate images, video and audio",
 "HyperFrames by HeyGen": "Add effects to your own clip",
+"algorithmic-art": "Make generative art with code",
+"canvas-design": "Design a poster or art print",
 "remotion:remotion-best-practices": "Start here for any Remotion work",
 "remotion:remotion-create": "Start a new coded video",
 "remotion:remotion-markup": "Build and animate scenes",
@@ -259,6 +264,7 @@ const T={
 "ponytail:ponytail-help": "See ponytail's commands",
 "Firecrawl:read-docs": "Look up a library's current docs",
 "claude-api": "Build an app that uses Claude",
+"mcp-builder": "Build your own connector",
 "init": "Introduce your project to Claude",
 "Firecrawl": "Search the web and read pages",
 "Perplexity MCP": "Hand a task to Perplexity",
@@ -390,6 +396,7 @@ graphify:()=>[gh("Graphify-Labs/graphify-claude-plugin"),0,plug("Graphify-Labs/g
 "grill-me":()=>[gh("mattpocock/skills","skills/productivity/grill-me"),0,`In Claude Code, run ${c("/plugin install mattpocock-skills@claude-plugins-official")}.`,codexPlug("mattpocock/skills","mattpocock-skills@mattpocock")]};
 // Tools without a plugin prefix
 const cc=(cmd,p="commands")=>()=>[...docs(p),only(`Already in Claude Code. Type ${c("/"+cmd)}.`)],file=n=>[gh("anthropics/skills","skills/"+n),0,`Built into Claude. Attach or describe the file you need. In Claude Code, run ${c("/plugin marketplace add anthropics/skills")}, then ${c("/plugin install document-skills@anthropic-agent-skills")}.`,inCodex(n)];
+const sample=n=>[gh("anthropics/skills","skills/"+n),0,`One of Anthropic's example skills. In the Claude app, turn it on in your skills settings. In Claude Code, run ${c("/plugin marketplace add anthropics/skills")}, then ${c("/plugin install example-skills@anthropic-agent-skills")}.`,inCodex(n)];
 const O={
 Framer:()=>[...market("framer","Framer"),app,dir],
 Figma:()=>[...market("figma-connector","Figma"),app,mcp("figma","https://mcp.figma.com/mcp")],
@@ -420,6 +427,7 @@ morning:()=>[...help("12512180-use-skills-in-claude","skills"),only(`Built into 
 "iphone-widget-builder":()=>[...help("18999074-make-your-own-home-screen-widgets-with-claude-for-ios","iPhone and iPad widgets"),only("In the Claude app on your iPhone or iPad, describe the widget you want.")],
 "android-widget-builder":()=>[...help("18999073-make-your-own-home-screen-widgets-with-claude-for-android","Android widgets"),only("In the Claude app on Android, describe the widget you want, then tap Add to home screen.")],
 "deep-research":()=>[...help("11088861-use-research-on-claude","Research"),only(`Built into Claude. Turn on Research in a chat, or type ${c("/deep-research")} in Claude Code.`)],
+"algorithmic-art":sample,"canvas-design":sample,"mcp-builder":sample,
 docx:file,pdf:file,pptx:file,xlsx:file,
 "skill-creator":n=>[gh("anthropics/skills","skills/"+n),0,"Built into Claude. Describe the skill you want to make.",`Codex has its own version. Type ${c("$skill-creator")}.`],
 "claude-api":n=>[gh("anthropics/skills","skills/"+n),0,`Already in Claude Code. Type ${c("/claude-api")}.`,inCodex(n)],
@@ -428,7 +436,7 @@ loop:cc("loop","scheduled-tasks"),"update-config":cc("update-config","settings")
 "session-start-hook":()=>[...docs("hooks"),only("Available in Claude Code cloud sessions. Ask for a startup hook for your repository.")]};
 const source=n=>{const[a,b]=n.split(":");return b?P[a](b):O[n](n)};
 // Everyday ways to ask for a tool that its own description doesn't use
-const SAID={"taste-skill:taste-brand-mark":"make me a logo icon favicon symbol","taste-skill:taste-mascot":"cartoon character figure for my website","taste-skill:taste-data-picture":"show my numbers visually on my landing page graph","claude-mem":"remember what we did last time yesterday previous session forgets forgetting keeps forgetting my project long term persistent memory context history pick up where i left off","Firecrawl:seo-audit":"check my website for broken links google ranking","design:accessibility-review":"people who cant see well poor eyesight glasses","impeccable:impeccable":"criticize my ui beautiful design feedback ugly better visuals look nicer website app modern redesign","design:design-critique":"criticize my ui ux app website landing page feedback review ugly","taste-skill:taste-skill":"criticize my ui design landing page beautiful redesign better visuals unique website looks the same as others","Firecrawl:design":"copy the style of a website","design:design-system":"buttons look the same everywhere consistent","antialgorithm:antialgorithm":"come up with better original creative ideas brainstorm is my idea any good ideas for a brand name slogan",
+const SAID={"algorithmic-art":"generative art abstract pattern background wallpaper creative coding p5","canvas-design":"make a poster flyer cover print artwork wall art","mcp-builder":"make my own connector integrate my api app with claude custom tool server","taste-skill:taste-brand-mark":"make me a logo icon favicon symbol","taste-skill:taste-mascot":"cartoon character figure for my website","taste-skill:taste-data-picture":"show my numbers visually on my landing page graph","claude-mem":"remember what we did last time yesterday previous session forgets forgetting keeps forgetting my project long term persistent memory context history pick up where i left off","Firecrawl:seo-audit":"check my website for broken links google ranking","design:accessibility-review":"people who cant see well poor eyesight glasses","impeccable:impeccable":"criticize my ui beautiful design feedback ugly better visuals look nicer website app modern redesign","design:design-critique":"criticize my ui ux app website landing page feedback review ugly","taste-skill:taste-skill":"criticize my ui design landing page beautiful redesign better visuals unique website looks the same as others","Firecrawl:design":"copy the style of a website","design:design-system":"buttons look the same everywhere consistent","antialgorithm:antialgorithm":"come up with better original creative ideas brainstorm is my idea any good ideas for a brand name slogan",
 "Figma:figma-design-to-code":"turn figma design into working website code","Figma:figma-use-motion":"make my logo move animate","taste-skill:taste-copywriting":"proofread my article write better text for my homepage website","Higgsfield MCP":"cinematic make a picture image photo of video from words generate music song","remotion:remotion-best-practices":"make a video with code",
 "ponytail:ponytail-review":"criticize my code slow app","ponytail:ponytail-audit":"criticize my code slow app","frontend-design:frontend-design":"beautiful ui interface","unslop:unslop":"proofread my article blog post","HyperFrames by HeyGen":"cinematic video effects","code-review":"criticize check my code for mistakes bugs","graphify:graphify":"explain how this project code works","Graphify":"explain how this project code works","simplify":"code too long complicated messy","deep-research":"research a topic in depth market","design:user-research":"interview my users questions to ask customers","design:research-synthesis":"how people feel about my product feedback reviews survey answers",
 "Firecrawl:find-leads":"find new clients customers prospects","Firecrawl:enrich-lead":"who works at company job title","Firecrawl:prices-and-plans":"competitors charge","grill-me:grill-me":"criticize my business idea is my idea any good question my plan","Gmail":"answer my emails write a reply send email","Slack":"send a message to my team chat","morning":"summary of my day calendar",
@@ -436,7 +444,7 @@ const SAID={"taste-skill:taste-brand-mark":"make me a logo icon favicon symbol",
 // Picture on each category tile
 const COVER={websites:"impeccable:impeccable",figma:"Figma",writing:"unslop:unslop",video:"HyperFrames by HeyGen",code:"code-review",research:"deep-research",business:"Firecrawl:find-leads",planning:"Linear",documents:"xlsx",everyday:"Firecrawl:local-businesses",setup:"iphone-widget-builder"};
 // Date each tool was added after the first list on December 29, 2026. Newest last
-const ADDED={"taste-skill:taste-brand-mark":"2026-12-30","taste-skill:taste-mascot":"2026-12-30","taste-skill:taste-data-picture":"2026-12-30"};
+const ADDED={"taste-skill:taste-brand-mark":"2026-12-30","taste-skill:taste-mascot":"2026-12-30","taste-skill:taste-data-picture":"2026-12-30","algorithmic-art":"2026-12-31","canvas-design":"2026-12-31","mcp-builder":"2026-12-31"};
 const $=i=>document.getElementById(i),all=D.flatMap(d=>d[4]),slug=k=>"project-"+k.toLowerCase().replace(/\W+/g,"-");
 console.assert(new Set(all.map(r=>r[0])).size===all.length,"duplicate tool");
 for(const r of all){console.assert(T[r[0]],"tool has no title",r[0]);console.assert(/^https:/.test(source(r[0])[0]),"tool has no link",r[0])}
@@ -540,11 +548,12 @@ const search=q=>{const typed=words(q),kept=typed.filter(w=>!FILLER.has(w)),ws=[.
  for(const h of hits)if(lift.includes(h[0][0]))h[1]+=.7*peak;
  for(let i=hits.length;i--;)if(!hits[i][1])hits.splice(i,1);
  hits.sort((a,b)=>b[1]-a[1]);
- // "I want a connector for…" shows only connectors, and the same for skills
- const only=["skill","connector"].filter(k=>typed.some(w=>w===k||w===k+"s")),kind=only.length===1&&hits.filter(x=>(x[0][1]==="c")===(only[0]==="connector"));
+ // "I want a connector for…" shows only connectors, and the same for skills, unless they want to build one
+ const only=typed.some(w=>/^(build|building|create|creating|own|custom)$/.test(w))?[]:["skill","connector"].filter(k=>typed.some(w=>w===k||w===k+"s")),kind=only.length===1&&hits.filter(x=>(x[0][1]==="c")===(only[0]==="connector"));
  if(kind.length)hits.splice(0,hits.length,...kind);
  return hits.filter((x,i)=>x[1]>=hits[0][1]*(ws.length>1&&i<4?.3:.5)).slice(0,9).map(x=>x[0])};
 console.assert(["impeccable:impeccable","taste-skill:taste-skill","design:design-critique"].every(n=>search("I want a skill to criticize my ui").slice(0,3).some(r=>r[0]===n)),"search misses design feedback");
+console.assert(search("build my own connector for my api")[0]?.[0]==="mcp-builder","search misses building a connector");
 console.assert(search("I want to put subtitles on my video").slice(0,3).some(r=>r[0]==="remotion:remotion-captions")&&!search("zzz").length,"search is off");
 const added=()=>top("Recently added","Tools added after the first list on December 29, 2026, newest first.")+[...new Set(Object.values(ADDED))].sort().reverse().map(d=>`<h3>${day(d)}</h3>`+grid(Object.keys(ADDED).filter(n=>ADDED[n]===d).map(n=>card(all.find(r=>r[0]===n),0,1)).join(""))).join("");
 const show=()=>{
