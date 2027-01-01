@@ -2,7 +2,7 @@
 
 **Tell it what you want to do. It shows you which Claude skill or connector to use.**
 
-It covers 111 skills and 17 connectors, sorted into everyday categories, with examples and setup steps. It's free, and there's nothing to install.
+It covers 114 skills and 17 connectors, sorted into everyday categories, with examples and setup steps. It's free, and there's nothing to install.
 
 [![The guide's home page, with a search box above category cards](examples/page.jpg)](https://narotia.github.io/Skills-toolkit-index/)
 

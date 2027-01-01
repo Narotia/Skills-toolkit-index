@@ -14,6 +14,9 @@ After editing, open `index.html` and check the browser console for warnings.
 | 2026-12-31 | algorithmic-art | Make videos, images and audio | anthropics/skills, skills/algorithmic-art |
 | 2026-12-31 | canvas-design | Make videos, images and audio | anthropics/skills, skills/canvas-design |
 | 2026-12-31 | mcp-builder | Build, understand and check code | anthropics/skills, skills/mcp-builder |
+| 2027-01-01 | slack-gif-creator | Make videos, images and audio | anthropics/skills, skills/slack-gif-creator |
+| 2027-01-01 | web-artifacts-builder | Create documents, PDFs, slides and spreadsheets | anthropics/skills, skills/web-artifacts-builder |
+| 2027-01-01 | theme-factory | Create documents, PDFs, slides and spreadsheets | anthropics/skills, skills/theme-factory |
 
 ## Candidates to add next
 
@@ -21,5 +24,5 @@ Check each source again before adding it, since repositories change.
 
 - taste-skill:taste-illustrate (Leonxlnx/taste-skill, subskills/illustrate): draws product or game artwork for an illustrated page
 - taste-skill:taste-image-direction (Leonxlnx/taste-skill, subskills/image-direction): arranges photos into an editorial sequence
-- anthropics/skills: theme-factory, brand-guidelines, internal-comms, doc-coauthoring, webapp-testing, web-artifacts-builder, slack-gif-creator
+- anthropics/skills: brand-guidelines, internal-comms, doc-coauthoring, webapp-testing
 - genjutsu (AThevon/genjutsu): cast, paint, kai and bunshin, for motion and visual design
